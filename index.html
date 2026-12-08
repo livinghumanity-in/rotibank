@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Roti Bank Park Circus</title>
+<meta name="theme-color" content="#134631">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g:#1f6b47;--gd:#134631;--gl:#e6f1ea;--sa:#d4892a;--sal:#fbefdc;--bg:#f7f3ec;--card:#fff;
+    --t:#1d2722;--m:#67736c;--line:#ebe4d8;--red:#c0392b;--redl:#fbe9e6;
+    --r:18px;--rb:14px;--nav:64px;--safe:env(safe-area-inset-bottom,0px);
+    --sh:0 2px 10px rgba(30,60,42,.07),0 1px 2px rgba(30,60,42,.05);
+    --hf:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);font-size:16px;line-height:1.4}
+  body.nav{padding-bottom:calc(var(--nav) + var(--safe))}
+  body.regbar{padding-bottom:calc(var(--nav) + 76px + var(--safe))}
+  h1,h2,h3,.btn,.hf{font-family:var(--hf)}
+  a{color:inherit}
+  svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  svg.i.fill{fill:currentColor;stroke:none}
+
+  /* header */
+  header{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;padding:12px 16px 14px;display:flex;align-items:center;gap:12px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:30;box-shadow:0 4px 14px rgba(19,70,49,.25)}
+  header .lg{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;flex:none}
+  header .lgph{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  header h1{font-size:17px;margin:0;line-height:1.2;font-weight:600;letter-spacing:.2px}
+  header p{margin:2px 0 0;font-size:12.5px;opacity:.85;font-style:italic}
+  #prog{position:absolute;left:22px;right:22px;bottom:4px;height:3px;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .2s}
+  #prog.on{opacity:1}
+  #prog::after{content:"";position:absolute;top:0;bottom:0;width:35%;background:var(--sa);border-radius:3px;animation:pg 1s ease-in-out infinite}
+  @keyframes pg{0%{left:-35%}100%{left:100%}}
+
+  main{max-width:600px;margin:0 auto;padding:14px 14px 10px}
+  .view{display:none;animation:fade .18s ease}.view.on{display:block}
+  @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+  h2{font-size:20px;margin:2px 0 12px;font-weight:600}
+  h3{font-size:15px;margin:0 0 10px;font-weight:600;color:var(--gd);display:flex;align-items:center;gap:8px}
+  .sub{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .back{border:0;background:var(--card);box-shadow:var(--sh);width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gd);flex:none}
+  .sub h2{margin:0 0 0 6px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:var(--rb);padding:14px 16px;font-size:16px;font-weight:600;background:var(--g);color:#fff;margin:8px 0;cursor:pointer;box-shadow:0 3px 10px rgba(31,107,71,.25);transition:transform .08s}
+  .btn:active{transform:scale(.98)}
+  .btn.alt{background:var(--gl);color:var(--gd);box-shadow:none}
+  .btn.sa{background:var(--sa);box-shadow:0 3px 10px rgba(212,137,42,.3)}
+  .btn.red{background:var(--redl);color:var(--red);box-shadow:none}
+  .btn.sm{width:auto;padding:9px 14px;font-size:14px;margin:0;border-radius:12px}
+  .btn:disabled{opacity:.5}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two .btn{margin:0}
+  .two>div{min-width:0}
+  input[type=date],input[type=month],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+  label{display:block;font-size:13px;font-weight:600;color:var(--m);margin:12px 0 5px}
+  input,select,textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fdfcf9;color:var(--t);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--g);background:#fff}
+  .search{position:relative;margin-bottom:12px}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--m);width:19px;height:19px}
+  .search input{padding-left:40px;border-radius:14px;background:#fff;box-shadow:var(--sh);border-color:transparent}
+  .muted{color:var(--m);font-size:13.5px}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--gl);color:var(--gd)}
+  .chip.sa{background:var(--sal);color:#8a5410}.chip.gr{background:#eee;color:#777}.chip.red{background:var(--redl);color:var(--red)}
+  .note{background:var(--sal);color:#7a4a0c;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+  .note.warn{background:#fde8e8;color:#9b1c1c;font-weight:600}
+  .alert{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;background:#fde8e8;color:#7f1d1d}
+  .alert.amber{background:#fff4dd;color:#7a4a0c}
+  .alert .grow{min-width:0}
+  .wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;text-decoration:none;font-size:13px;flex:none;border:0}
+  #hmChkList .chk{border-radius:10px;padding:10px 12px;margin:6px 0;background:#fde8e8;font-size:15px}
+  #hmChkList .chk.ok{background:#e6f4ea}
+  a.tel{color:inherit;text-decoration:underline dotted;white-space:nowrap}
+  .rem{display:flex;gap:8px;align-items:center;background:#fbf7ee;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13.5px}
+  .rtbl{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+  .rtbl table{border-collapse:collapse;font-size:12.5px;min-width:100%}
+  .rtbl th{background:#1f6b47;color:#fff;padding:6px 8px;text-align:left;white-space:nowrap;position:sticky;top:0}
+  .rtbl td{padding:5px 8px;border-bottom:1px solid #eee;white-space:nowrap}
+  .rtbl tr.tot td{font-weight:700;background:#fbefdc}
+  @media print{
+    body *{visibility:hidden}
+    #rpView, #rpView *{visibility:visible}
+    #rpView{position:absolute;left:0;top:0;width:100%}
+    #rpView .noprint{display:none}
+    .rtbl{overflow:visible}
+    .rtbl th{position:static;color:#000;background:#ddd}
+  }
+  .credit{font-size:11.5px;opacity:.75;margin-top:4px}
+  .vcall{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#e6f4ea;color:#1e7b34;text-decoration:none;font-size:18px;flex:none}
+
+  /* home */
+  .hero{background:linear-gradient(140deg,#fff 0%,#fff 55%,var(--sal) 100%);position:relative;overflow:hidden}
+  .hero .day{font-family:var(--hf);font-size:26px;font-weight:700;color:var(--gd);line-height:1.1}
+  .hero .date{font-size:15px;color:var(--m);margin-top:2px}
+  .hero .time{font-family:var(--hf);font-size:32px;font-weight:600;color:var(--sa);margin-top:6px;letter-spacing:.5px}
+  .hero .hi{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+  .duty{display:flex;gap:12px;align-items:center}
+  .duty .ico{width:46px;height:46px;border-radius:14px;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;flex:none}
+  .duty .nm{font-family:var(--hf);font-weight:600;font-size:18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:var(--bg);border-radius:14px;padding:12px 6px;text-align:center}
+  .stat b{display:block;font-family:var(--hf);font-size:26px;color:var(--g);line-height:1.1}
+  .stat span{font-size:12px;color:var(--m);font-weight:600}
+  .stat.sa b{color:var(--sa)}
+
+  /* lists */
+  .row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .tap{cursor:pointer}
+  .av{width:46px;height:46px;border-radius:50%;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--hf);flex:none;overflow:hidden;position:relative}
+  .av img{width:100%;height:100%;object-fit:cover}
+  .grow{flex:1;min-width:0}
+  .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chev{color:#c0b9ab}
+
+  /* register rows */
+  .br{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;margin:4px 0;border:1.5px solid transparent;transition:background .15s}
+  .br.on{background:var(--gl);border-color:#cfe5d8}
+  .br .who{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+  .br.on .av::after{content:"✓";position:absolute;right:-1px;bottom:-1px;width:18px;height:18px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  .br .av{overflow:visible}.br .av img{border-radius:50%}
+  .step{display:flex;align-items:center;background:#fff;border-radius:12px;box-shadow:var(--sh)}
+  .step button{width:40px;height:40px;border:0;background:none;font-size:22px;font-weight:600;color:var(--g)}
+  .step button:disabled{color:#ccc}
+  .step b{min-width:22px;text-align:center;font-family:var(--hf);font-size:18px}
+  .br:not(.on) .step b{color:#b5b0a5}
+
+  /* bars */
+  #bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding-bottom:var(--safe);display:none}
+  body.nav #bnav{display:block}
+  #bnav .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav)}
+  #bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8d978f;font-size:11px;font-weight:600;font-family:var(--hf)}
+  #bnav button .pill{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+  #bnav button.on{color:var(--gd)}
+  #bnav button.on .pill{background:var(--gl)}
+  #regbar{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--safe));z-index:35;padding:8px 12px;display:none}
+  body.regbar #regbar{display:block}
+  #regbar .in{max-width:576px;margin:0 auto;background:var(--gd);color:#fff;border-radius:18px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(19,70,49,.35)}
+  #regbar .t{flex:1;display:flex;gap:14px;font-size:12px;opacity:.95}
+  #regbar .t b{display:block;font-family:var(--hf);font-size:18px;line-height:1.1}
+  #regbar .btn{width:auto;margin:0;padding:12px 18px;background:var(--sa);box-shadow:none}
+
+  /* footer */
+  footer{display:none;max-width:600px;margin:0 auto;padding:4px 14px 14px}
+  footer.on{display:block}
+  footer .fc{background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+  .fb{display:flex;align-items:center;gap:12px}
+  .fb img{width:54px;height:54px;object-fit:contain;flex:none}
+  .fb b{font-family:var(--hf);font-size:16px;color:var(--gd)}
+  .fb .muted{font-size:13px}
+  .fph{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14.5px}
+  .fph:first-of-type{margin-top:10px}
+  .fph svg{color:var(--g);width:18px;height:18px}
+  .fph span{color:var(--m);min-width:76px}
+  .fph b{color:var(--gd);font-weight:600}
+  .soc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+  .soc a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;font-size:10.5px;color:var(--m);font-weight:600;text-align:center;line-height:1.15}
+  .soc .ci{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+  .soc .ci svg{width:21px;height:21px}
+  .copy{text-align:center;font-size:11.5px;color:#a19a8c;margin-top:10px}
+
+  /* donate */
+  .qrw{text-align:center}
+  .qrw img{width:100%;max-width:260px;aspect-ratio:1;object-fit:contain;display:block;margin:4px auto 10px;border-radius:16px}
+  .qrph{width:220px;height:220px;margin:4px auto 10px;border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--m);font-size:13px}
+  .bank{background:var(--bg);border:1.5px dashed #d8cdb9;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin:0 0 12px;font-family:inherit;user-select:all;-webkit-user-select:all}
+
+  /* menu */
+  .mi{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:600}
+  .mi:last-child{border-bottom:0}
+  .mi .ico{width:38px;height:38px;border-radius:12px;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center}
+  .mi.red .ico{background:var(--redl);color:var(--red)}
+  .sec{font-size:12px;font-weight:700;color:var(--m);letter-spacing:.6px;text-transform:uppercase;margin:16px 4px 6px}
+
+  /* login */
+  .lhero{text-align:center;padding:22px 16px}
+  .lhero img{width:96px;height:96px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:var(--sh)}
+
+  .photo{width:120px;height:120px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 8px;color:var(--g)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo svg{width:36px;height:36px}
+
+  #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 90px + var(--safe));transform:translateX(-50%);background:#222;color:#fff;padding:11px 18px;border-radius:14px;font-size:14.5px;z-index:70;display:none;max-width:88%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  #toast.err{background:var(--red)}
+  #busy{position:fixed;inset:0;background:rgba(247,243,236,.55);z-index:60;display:none;align-items:center;justify-content:center}
+  #busy div{width:44px;height:44px;border:4px solid var(--gl);border-top-color:var(--g);border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #modal{position:fixed;inset:0;background:rgba(20,30,25,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+  #modal .box{background:#fff;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + var(--safe));max-height:85vh;overflow:auto}
+  .empty{text-align:center;color:var(--m);padding:18px 8px;font-size:14px}
+  .fl{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .fl:last-child{border-bottom:0}
+  .fl.zero{opacity:.45}
+  .qin{width:64px;text-align:center;border:0;background:none;font-family:var(--hf);font-size:17px;font-weight:600;padding:6px 0;-moz-appearance:textfield}
+  .qin::-webkit-outer-spin-button,.qin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .x{border:0;background:var(--redl);color:var(--red);width:34px;height:34px;border-radius:10px;font-size:18px;flex:none}
+  .amt{color:var(--gd);font-weight:600;text-decoration:underline dotted;cursor:pointer}
+  .amt.miss{color:var(--red)}
+  .stats.two2{grid-template-columns:1fr 1fr}
+  .stat small{display:block;font-size:11px;color:var(--m);font-weight:600;margin-top:2px}
+  .kv{display:flex;justify-content:space-between;padding:6px 0;font-size:14.5px}
+  .kv span{color:var(--m)}
+  .red{color:var(--red)!important}
+  .sum{display:flex;flex-wrap:wrap;gap:6px}
+  .sumi{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13.5px}
+  .sumi b{font-family:var(--hf);font-size:17px;color:var(--gd);margin-right:4px}
+  #foodbar{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--safe));z-index:35;padding:8px 12px;display:none}
+  body.foodbar #foodbar{display:block}
+  body.foodbar{padding-bottom:calc(var(--nav) + 76px + var(--safe))}
+  #foodbar .in{max-width:576px;margin:0 auto;background:var(--gd);color:#fff;border-radius:18px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(19,70,49,.35)}
+  #foodbar .t{flex:1;font-size:13px;line-height:1.35;min-width:0}
+  #foodbar .btn{width:auto;margin:0;padding:12px 18px;background:var(--sa);box-shadow:none}
+  .since{margin-top:10px;padding-top:10px;border-top:1px dashed #e7dcc8;font-size:13.5px;color:var(--m)}
+  .since b{color:var(--gd);font-family:var(--hf)}
+  .frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .frow:last-child{border-bottom:0}
+  .frow .chip{min-width:84px;justify-content:center}
+  .closed{background:var(--redl);color:var(--red);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;font-weight:600}
+  .closed svg{flex:none}
+  .mine{background:linear-gradient(135deg,var(--gl),#fff)}
+  a.btn{text-decoration:none}
+  .prof{display:flex;align-items:center;gap:14px}
+  .prof .av{width:62px;height:62px;font-size:20px}
+  .duty .ico img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+  .hero{display:flex;align-items:center;gap:10px}
+  .hero .hl{flex:1;min-width:0}
+  .ring{position:relative;width:118px;height:118px;flex:none}
+  .ring svg.rot{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
+  .ring .ctr{position:absolute;inset:16px;border-radius:50%;background:linear-gradient(145deg,var(--g),var(--gd));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(19,70,49,.3)}
+  .ring .ctr b{font-family:var(--hf);font-size:22px;line-height:1;letter-spacing:.3px}
+  .ring .ctr span{font-size:9.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;opacity:.85;margin-top:3px}
+  .ring text{font-family:var(--hf);font-size:10px;font-weight:600;fill:var(--sa)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.ring svg.rot{animation:none}}
+  .lhero .ring{margin:14px auto 0}
+  #verWarn{background:var(--red);color:#fff;border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:14px;font-weight:600}
+  .chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600}
+  .chk .dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;background:#eee;color:#999;flex:none}
+  .chk.ok .dot{background:var(--g);color:#fff}
+  .chk .muted{font-weight:400;margin-left:auto}
+  .donecard{background:var(--gl);color:var(--gd);border-radius:14px;padding:12px;font-weight:600;display:flex;gap:10px;align-items:center}
+  .stats.four{grid-template-columns:repeat(4,1fr)}
+  .stats.four .stat b{font-size:20px}
+  .thx{text-align:center;padding:10px 6px 4px}
+  .thx .ar{font-size:30px;color:var(--sa);font-family:'Amiri','Noto Naskh Arabic',serif;line-height:1.4}
+  .thx h2{font-size:26px;color:var(--gd);margin:4px 0 2px}
+  .thx .big{font-family:var(--hf);font-size:42px;color:var(--g);line-height:1}
+  .thx .heart{width:64px;height:64px;border-radius:50%;background:var(--sal);color:var(--sa);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;animation:pop .5s ease}
+  .thx .heart svg{width:34px;height:34px}
+  @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--gd)}
+  .chips button.on{background:var(--g);border-color:var(--g);color:#fff}
+  .bal{display:flex;gap:8px;margin-top:10px}
+  .bal div{flex:1;background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;color:var(--m);font-weight:600}
+  .bal b{display:block;font-family:var(--hf);font-size:20px;color:var(--gd)}
+  .bal .short b{color:var(--red)} .bal .extra b{color:var(--sa)}
+  .uchip{display:inline-block;background:var(--sal);color:#8a5410;border-radius:8px;padding:0 6px;font-size:11.5px;font-weight:700;margin-left:4px}
+  .ci{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--m);margin-top:4px}
+  .ci b{color:var(--gd)}
+  .hbtn{border:0;background:rgba(255,255,255,.16);color:#fff;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .hbtn:active{background:rgba(255,255,255,.3)}
+  .hbtn.spin svg{animation:sp .8s linear infinite}
+  .install{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:12px;box-shadow:var(--sh)}
+  .install b{font-family:var(--hf);font-size:16px}
+  .install .muted{color:#dfeee5}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <img id="hLogo" class="lg hide" alt="">
+  <div class="lgph" id="hLogoPh">RB</div>
+  <div style="flex:1;min-width:0"><h1 id="hOrg">Roti Bank Park Circus</h1><p id="hTag">Serving Humanity, One Meal at a Time.</p></div>
+  <button id="hRefresh" class="hbtn hide" onclick="refreshAll()" aria-label="Refresh"><i data-ic="refresh"></i></button>
+  <div id="prog"></div>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section class="view" id="v-login">
+    <div class="card lhero">
+      <img id="lLogo" class="hide" alt="">
+      <h2 style="margin:12px 0 2px">Welcome, Volunteer</h2>
+      <div class="muted">Log In With Your Mobile Number And PIN</div>
+      <div class="ring" data-ring><svg class="rot" viewBox="0 0 120 120"><defs><path id="RPb" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="#f0e2c8" stroke-width="1.5" stroke-dasharray="2 5"/><text><textPath href="#RPb" textLength="306" lengthAdjust="spacing" data-ringtxt>SERVING SINCE 16.10.2016 • ROTI BANK •</textPath></text></svg><div class="ctr"><b data-days>—</b><span>Days</span></div></div>
+      <div class="since" data-since></div>
+    </div>
+    <div class="card">
+      <label style="margin-top:0">Mobile Number</label><input id="lgMob" type="tel" inputmode="numeric" maxlength="13" autocomplete="username" placeholder="10-digit mobile">
+      <label>4-Digit PIN</label><input id="lgPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••">
+      <button class="btn" onclick="doLogin()">Log In</button>
+      <div class="muted" style="text-align:center">Forgot Your PIN? Ask An Admin To Reset It.</div>
+    </div>
+    <button class="btn sa" onclick="openDonate()"><i data-ic="heart"></i>Donate / Bank Details</button>
+    <div class="install hide" data-install><b>Install The Roti Bank App</b>
+      <div class="muted" style="margin:4px 0 10px">Free. No Play Store needed. Opens like an app from your home screen. Takes a few seconds.</div>
+      <div class="two"><button class="btn sa" onclick="doInstall()">Install</button><button class="btn alt" onclick="noInstall()">Not Now</button></div></div>
+  </section>
+
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div id="verWarn" class="hide"></div>
+    <div id="hmAlerts"></div>
+    <div class="card hero"><div class="hl">
+      <div class="day" data-clk="day"></div>
+      <div class="date" data-clk="date"></div>
+      <div class="time" data-clk="time"></div>
+      </div><div class="ring" data-ring><svg class="rot" viewBox="0 0 120 120"><defs><path id="RPa" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="#f0e2c8" stroke-width="1.5" stroke-dasharray="2 5"/><text><textPath href="#RPa" textLength="306" lengthAdjust="spacing" data-ringtxt>SERVING SINCE 16.10.2016 • ROTI BANK •</textPath></text></svg><div class="ctr"><b data-days>—</b><span>Days</span></div></div></div>
+    <div class="card" style="margin-top:-4px">
+      <div class="hi" style="margin-top:0">Hello, <b id="hmName"></b><span class="chip" id="hmRole"></span></div>
+      <div class="since" data-since></div>
+    </div>
+    <div class="closed hide" id="hmClosed"></div>
+    <div class="card">
+      <div class="duty"><div class="ico" id="hmDutyIco"><i data-ic="clock"></i></div>
+        <div class="grow"><div class="muted">On Duty Today</div><div class="nm" id="hmDuty">—</div><div class="muted" id="hmOver"></div></div><span id="hmDutyCall"></span></div>
+      <div id="hmCI"></div>
+      <div id="hmDoneLine" class="muted hide" style="margin-top:8px"></div>
+      <div id="hmCheck" class="hide"><div class="note hide" id="hmCoverNote"></div>
+        <button class="btn" onclick="doCheckIn()"><i data-ic="pin"></i><span id="hmCheckTxt">I'm At The Counter</span></button></div>
+      <div id="hmTake" class="hide"><div class="note" id="hmTakeTxt"></div>
+        <button class="btn sa" onclick="doTakeover()"><i data-ic="swap"></i>Cover Today's Duty</button></div>
+    </div>
+    <div class="card mine hide" id="hmMine">
+      <h3><i data-ic="bell"></i>My Duty</h3>
+      <div id="hmMineTxt"></div>
+      <a class="btn" id="hmIcs" target="_blank" rel="noopener"><i data-ic="bell"></i>Add Reminder (30 &amp; 15 Min Before)</a>
+      <div id="hmGcal"></div>
+      <div class="muted">Saves your duty days in the phone calendar with two alerts. On Android, if a file downloads, tap it and choose Calendar.</div>
+    </div>
+    <div class="card hide" id="hmChk">
+      <h3><i data-ic="check"></i>Today's Duty</h3>
+      <div id="hmChkList"></div>
+      <div class="muted" id="hmDoneHint" style="margin-top:6px">Duty is completed automatically once both are saved.</div>
+    </div>
+    <div class="card">
+      <h3><i data-ic="chart"></i>Today So Far</h3>
+      <div class="stats"><div class="stat"><b id="hmServed">0</b><span>Served</span></div><div class="stat sa"><b id="hmPk">0</b><span>Packets</span></div><div class="stat"><b id="hmWalk">0</b><span>Flying</span></div></div>
+    </div>
+    <div class="card" id="hmMonth">
+      <h3><i data-ic="cal"></i>This Month So Far <span class="chip" id="hmMonthName"></span></h3>
+      <div class="stats four"><div class="stat"><b id="mmServed">0</b><span>Served</span></div><div class="stat sa"><b id="mmPk">0</b><span>Packets</span></div><div class="stat"><b id="mmDays">0</b><span>Days Open</span></div><div class="stat"><b id="mmAvg">0</b><span>Avg / Day</span></div></div>
+      <div id="mmFood" style="margin-top:8px"></div>
+    </div>
+    <button class="btn" onclick="goTab('reg')"><i data-ic="clip"></i>Open Today's Register</button>
+    <div class="card" style="margin-top:12px">
+      <h3><i data-ic="basket"></i>Food Received Today <span id="hmFoodChip"></span></h3>
+      <div id="hmFood"></div>
+      <button class="btn alt" onclick="goTab('food')" style="margin-bottom:0"><i data-ic="basket"></i>Enter / View Food</button>
+    </div>
+    <button class="btn sa" onclick="openDonate()"><i data-ic="heart"></i>Donate / Bank Details</button>
+  </section>
+
+  <!-- FOOD -->
+  <section class="view" id="v-food">
+    <div class="card">
+      <h3><i data-ic="basket"></i>Food Received</h3>
+      <input type="date" id="fdDate" onchange="openFood(this.value)">
+      <div id="fdInfo" class="muted" style="margin-top:10px"></div>
+      <div id="fdWhy" class="note hide"></div>
+      <div id="fdClosed" class="note hide"></div>
+      <div id="fdDone" class="note warn hide"></div>
+    </div>
+    <div id="fdSetupNote" class="note hide">No donors or suppliers are set up yet. An admin can add them under More → Suppliers &amp; Donors, and set the Usual Daily Food.</div>
+    <div class="card"><h3>Donated (Free) <span class="chip" id="fdDCnt">0</span></h3><div id="fdDon"></div></div>
+    <div class="card"><h3>Purchased <span class="chip sa" id="fdPCnt">0</span></h3><div id="fdPur"></div></div>
+    <div class="card"><h3>Short Today</h3><div class="muted" style="margin-bottom:8px">Only if less food was available than usual. Enter how many packets / units were short.</div><div id="fdShort"></div></div>
+    <button class="btn alt" id="fdAdd" onclick="addFoodLine()"><i data-ic="plus"></i>Add Donor / Supplier / Item</button>
+  </section>
+
+  <!-- ADMIN: ACCOUNTS -->
+  <section class="view" id="v-acc">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Accounts &amp; Payments</h2></div>
+    <div class="card">
+      <label style="margin-top:0">Month</label><input type="month" id="acMonth" onchange="openAccounts(this.value)">
+      <div class="stats two2" style="margin-top:12px" id="acStats"></div>
+    </div>
+    <div id="acSup"></div>
+    <div class="card"><h3><i data-ic="rupee"></i>Payments This Month</h3><div id="acPay"></div></div>
+    <div class="card"><h3><i data-ic="heart"></i>Free Donations This Month</h3><div id="acDon"></div>
+      <div class="muted" style="margin-top:6px">Donated food is counted as food only, never as money.</div></div>
+  </section>
+
+  <!-- ADMIN: EXPENSES -->
+  <section class="view" id="v-exp">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 style="flex:1">Other Expenses</h2><button class="btn sm" onclick="addExpense()"><i data-ic="plus"></i>Add</button></div>
+    <div class="note">Only non-food costs here (transport, packaging, gas…). Food bills come from the Food entries and are paid under Accounts &amp; Payments, so nothing is counted twice.</div>
+    <div class="card"><label style="margin-top:0">Month</label><input type="month" id="exMonth" onchange="openExpenses(this.value)">
+      <div class="kv" style="margin-top:10px"><span>Total This Month</span><b id="exTot">₹0</b></div></div>
+    <div class="card" id="exList"></div>
+  </section>
+
+  <!-- ADMIN: RATES -->
+  <section class="view" id="v-rates">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 style="flex:1">Rates</h2><button class="btn sm" onclick="addRate()"><i data-ic="plus"></i>Add</button></div>
+    <div class="note">A new rate applies from its "Effective From" date. Days before that keep the old rate. Saved entries are re-priced automatically.</div>
+    <div id="rtList"></div>
+  </section>
+
+  <!-- ADMIN: SUPPLIERS & DONORS -->
+  <section class="view" id="v-parties">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Suppliers &amp; Donors</h2></div>
+    <div class="card"><div class="sub" style="margin:0 0 6px"><h3 style="flex:1;margin:0"><i data-ic="truck"></i>Suppliers (Paid)</h3><button class="btn sm" onclick="editParty('Supplier',null)"><i data-ic="plus"></i>Add</button></div><div id="ptSup"></div></div>
+    <div class="card"><div class="sub" style="margin:0 0 6px"><h3 style="flex:1;margin:0"><i data-ic="heart"></i>Donors (Free)</h3><button class="btn sm" onclick="editParty('Donor',null)"><i data-ic="plus"></i>Add</button></div><div id="ptDon"></div></div>
+  </section>
+
+  <!-- ADMIN: USUAL DAILY FOOD -->
+  <section class="view" id="v-defaults">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Usual Daily Food</h2></div>
+    <div class="note">These quantities are filled in automatically every day. The duty volunteer only changes what is different.</div>
+    <div class="card" id="dfList"></div>
+    <button class="btn alt" onclick="addDefaultLine()"><i data-ic="plus"></i>Add Line</button>
+    <button class="btn" onclick="saveDefaults()">Save Usual Daily Food</button>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="view" id="v-reg">
+    <div class="card">
+      <h3><i data-ic="cal"></i>Daily Register</h3>
+      <input type="date" id="rgDate" onchange="openRegister(this.value)">
+      <div id="rgInfo" class="muted" style="margin-top:10px"></div>
+      <div class="bal" id="rgBal"></div>
+      <div id="rgWhy" class="note hide"></div>
+      <div id="rgClosed" class="note hide"></div>
+      <div id="rgDone" class="note warn hide"></div>
+    </div>
+    <div class="search"><i data-ic="search"></i><input id="rgSearch" placeholder="Search By Name Or ID" oninput="renderReg()"></div>
+    <div class="card"><h3>Regular Beneficiaries <span class="chip" id="rgCnt">0</span> <span class="muted" id="rgUsual" style="font-weight:500;font-size:13px"></span></h3>
+      <div class="muted" style="margin:-4px 0 6px">Tap A Name To Mark Given — Their Usual Packets Fill In. Use − / + For Extra Or Less.</div><div id="rgList"></div></div>
+    <div class="card"><h3>Flying (Walk-Ins) <span class="chip sa" id="rgWCnt">0</span></h3><div id="rgWalk"></div>
+      <button class="btn alt" id="rgAddBtn" onclick="openQuickAdd()"><i data-ic="plus"></i>Add Flying (Walk-In) / New Person</button></div>
+  </section>
+
+  <!-- BENEFICIARIES -->
+  <section class="view" id="v-bens">
+    <div class="sub"><h2 style="margin:0;flex:1">Beneficiaries</h2><button class="btn sm" onclick="openBenForm(null)"><i data-ic="plus"></i>Add</button></div>
+    <div class="search"><i data-ic="search"></i><input id="bnSearch" placeholder="Search Name, ID Or Mobile" oninput="renderBens()"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin:0 4px 10px"><input type="checkbox" id="bnAll" onchange="renderBens()" style="width:auto"> Show Inactive Too</label>
+    <div class="card" id="bnList"></div>
+  </section>
+
+  <!-- BENEFICIARY FORM -->
+  <section class="view" id="v-benform">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 id="bfTitle">Add Beneficiary</h2></div>
+    <div class="card">
+      <div class="photo" id="bfPhoto"></div>
+      <input type="file" id="bfFile" accept="image/*" capture="environment" class="hide" onchange="pickPhoto(this)">
+      <div style="text-align:center"><button class="btn alt sm" onclick="document.getElementById('bfFile').click()" style="display:inline-flex"><i data-ic="camera"></i>Take / Choose Photo</button></div>
+      <label>Name *</label><input id="bfName" maxlength="60">
+      <label>Type</label><select id="bfType" onchange="$('bfUsualBox').classList.toggle('hide', this.value === 'Walk-in')"><option>Regular</option><option value="Walk-in">Flying (Walk-In)</option></select>
+      <div id="bfUsualBox"><label>Usual Packets <span class="muted" id="bfUsualNote"></span></label><select id="bfUsual"></select></div>
+      <label>Mobile (Optional)</label><input id="bfMob" type="tel" inputmode="numeric" maxlength="13"><div id="bfCall"></div>
+      <label>Address (Optional)</label><input id="bfAddr" maxlength="200">
+      <label>Notes (Optional)</label><input id="bfNotes" maxlength="200">
+      <div id="bfStatus" style="margin-top:10px"></div>
+      <button class="btn" onclick="saveBen()">Save Beneficiary</button>
+      <div class="card hide" id="bfBlockBox" style="margin:12px 0;background:#fff7f7">
+        <h3 style="margin-top:0">Block For Some Days</h3>
+        <div id="bfBlockNow" class="note warn hide"></div>
+        <label>Can Come Again From</label><input type="date" id="bfBlockUntil">
+        <label>Reason (Optional)</label><input id="bfBlockWhy" maxlength="120" placeholder="e.g. Misbehaved at counter">
+        <div class="two" style="margin-top:10px"><button class="btn sm red" onclick="blockBen(true)">Block</button><button class="btn alt sm" id="bfUnblock" onclick="blockBen(false)">Unblock Now</button></div>
+      </div>
+      <button class="btn red hide" id="bfDeact" onclick="toggleBenStatus()">Deactivate</button>
+      <button class="btn alt hide" id="bfDel" onclick="deleteBen()" style="color:var(--red)"><i data-ic="trash"></i>Delete Permanently</button>
+      <div class="muted hide" id="bfDelNote" style="text-align:center">Delete only works for people with no attendance records.</div>
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="view" id="v-donate">
+    <h2>Support Roti Bank</h2>
+    <div class="card qrw">
+      <h3 style="justify-content:center">Scan To Donate (UPI)</h3>
+      <div id="dnQrBox"><div class="qrph">Loading QR…</div></div>
+      <div class="two"><button class="btn alt" onclick="saveQr()"><i data-ic="down"></i>Save QR</button><button class="btn alt" onclick="shareQr()"><i data-ic="share"></i>Share QR</button></div>
+    </div>
+    <div class="card">
+      <h3><i data-ic="bank"></i>Bank Details</h3>
+      <pre class="bank" id="dnText"></pre>
+      <div class="two"><button class="btn" onclick="copyBank()"><i data-ic="copy"></i>Copy</button><button class="btn sa" onclick="shareBank()"><i data-ic="share"></i>Share</button></div>
+    </div>
+    <button class="btn alt hide" id="dnBackLogin" onclick="goBack()"><i data-ic="back"></i>Back To Login</button>
+  </section>
+
+  <!-- MORE -->
+  <section class="view" id="v-more">
+    <h2>More</h2>
+    <div class="install hide" data-install><b>Install The Roti Bank App</b>
+      <div class="muted" style="margin:4px 0 10px">Free. No Play Store needed. Opens like an app from your home screen.</div>
+      <div class="two"><button class="btn sa" onclick="doInstall()">Install</button><button class="btn alt" onclick="noInstall()">Not Now</button></div></div>
+    <div class="card prof">
+      <div class="av" id="mAv"></div>
+      <div class="grow"><div class="nm" id="mName"></div><div class="muted" id="mRole"></div></div>
+      <input type="file" id="mFile" accept="image/*" capture="user" class="hide" onchange="pickMyPhoto(this)">
+      <button class="btn alt sm" onclick="document.getElementById('mFile').click()"><i data-ic="camera"></i>Photo</button>
+    </div>
+    <div class="card" style="padding:4px 14px">
+      <div class="mi" onclick="openClosures()"><div class="ico"><i data-ic="ban"></i></div><div class="grow">Counter Closed Days</div><i data-ic="chev" class="chev"></i></div>
+      <div class="mi" onclick="openRoster()"><div class="ico"><i data-ic="cal"></i></div><div class="grow">Duty Roster &amp; Volunteer Contacts</div><i data-ic="chev" class="chev"></i></div>
+      <div class="mi" onclick="openRems()"><div class="ico"><i data-ic="bell"></i></div><div class="grow">Donors &amp; Reminders</div><i data-ic="chev" class="chev"></i></div>
+      <div class="mi" onclick="openDonate()"><div class="ico"><i data-ic="heart"></i></div><div class="grow">Donate / Bank Details</div><i data-ic="chev" class="chev"></i></div>
+      <div class="mi" onclick="nav('v-pin')"><div class="ico"><i data-ic="key"></i></div><div class="grow">Change PIN</div><i data-ic="chev" class="chev"></i></div>
+    </div>
+    <div id="mAdmin" class="hide">
+      <div class="sec">Admin</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="mi" onclick="openReports()"><div class="ico"><i data-ic="doc"></i></div><div class="grow">Reports (Excel / PDF)</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openMoney()"><div class="ico"><i data-ic="heart"></i></div><div class="grow">Money Received (Donations)</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openAccounts()"><div class="ico"><i data-ic="rupee"></i></div><div class="grow">Accounts &amp; Payments</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openExpenses()"><div class="ico"><i data-ic="receipt"></i></div><div class="grow">Other Expenses</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openRates()"><div class="ico"><i data-ic="tag"></i></div><div class="grow">Rates</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openParties()"><div class="ico"><i data-ic="truck"></i></div><div class="grow">Suppliers &amp; Donors</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openDefaults()"><div class="ico"><i data-ic="list"></i></div><div class="grow">Usual Daily Food</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openUsers()"><div class="ico"><i data-ic="shield"></i></div><div class="grow">Volunteers &amp; Admins</div><i data-ic="chev" class="chev"></i></div>
+        <div class="mi" onclick="openSettings()"><div class="ico"><i data-ic="gear"></i></div><div class="grow">Settings</div><i data-ic="chev" class="chev"></i></div>
+      </div>
+    </div>
+    <div class="card" style="padding:4px 14px;margin-top:12px">
+      <div class="mi red" onclick="doLogout()"><div class="ico"><i data-ic="logout"></i></div><div class="grow">Log Out</div></div>
+    </div>
+  </section>
+
+  <!-- ROSTER -->
+  <section class="view" id="v-reports">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Reports</h2></div>
+    <div class="card">
+      <label style="margin-top:0">Report</label><select id="rpType"></select>
+      <label>Period</label>
+      <div class="chips" id="rpChips"><button data-p="this" onclick="rpPeriod('this')">This Month</button><button data-p="last" onclick="rpPeriod('last')">Last Month</button><button data-p="custom" onclick="rpPeriod('custom')">Custom</button></div>
+      <div class="two"><div><label>From</label><input type="date" id="rpFrom"></div><div><label>To</label><input type="date" id="rpTo"></div></div>
+      <button class="btn" style="margin-top:14px" onclick="viewReport()"><i data-ic="doc"></i>View On Screen</button>
+      <div class="two" style="margin-top:8px"><button class="btn alt" onclick="makeReport('xlsx')"><i data-ic="down"></i>Excel</button><button class="btn alt" onclick="makeReport('pdf')"><i data-ic="down"></i>PDF</button></div>
+      <div class="muted">View On Screen is quick. Excel / PDF take 10–30 seconds; files are kept for 2 hours.</div>
+    </div>
+    <div class="card hide" id="rpOut"></div>
+    <div class="card hide" id="rpView"></div>
+  </section>
+
+  <section class="view" id="v-money">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 style="flex:1">Money Received</h2><button class="btn sm" onclick="moneyForm(null)"><i data-ic="plus"></i>Add</button></div>
+    <div class="card"><label style="margin-top:0">Month</label><input type="month" id="mnMonth" onchange="openMoney(this.value)">
+      <div style="margin-top:10px">Total: <b id="mnTotal">—</b></div></div>
+    <div class="card" id="mnList"><div class="empty">Loading…</div></div>
+  </section>
+
+  <section class="view" id="v-rems">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 style="flex:1">Donors &amp; Reminders</h2><button class="btn sm" onclick="remForm(null)"><i data-ic="plus"></i>Reminder</button></div>
+    <input id="remQ" placeholder="Search donor…" oninput="renderRems()" style="margin-bottom:10px">
+    <div class="muted" style="margin:0 4px 10px">Set a reminder for a donor. On the due date you get a pop-up to send it on WhatsApp. If it stays pending for a week, others are asked to remind you.</div>
+    <div class="card" id="remList"><div class="empty">Loading…</div></div>
+  </section>
+
+  <section class="view" id="v-closed">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 style="flex:1">Counter Closed Days</h2><button class="btn sm hide" id="clAdd" onclick="addClosure()"><i data-ic="plus"></i>Add</button></div>
+    <div class="note">On closed days, volunteers cannot enter data, take-over is off, and duty reminders skip those days (download the reminder again after changes).</div>
+    <div class="card"><h3>Upcoming</h3><div id="clUp"></div></div>
+    <div class="card"><h3>Past</h3><div id="clPast"></div></div>
+  </section>
+
+  <section class="view" id="v-roster">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Duty Roster</h2></div>
+    <div class="card" id="roList"></div>
+    <button class="btn hide" id="roSave" onclick="saveRoster()">Save Roster</button>
+    <div class="card hide" id="roStand" style="margin-top:12px">
+      <h3>Assign Stand-In For A Date</h3>
+      <label style="margin-top:0">Date</label><input type="date" id="siDate">
+      <label>Volunteer</label><select id="siUser"></select>
+      <div class="two" style="margin-top:12px"><button class="btn" onclick="assignStandIn(false)">Assign</button><button class="btn alt" onclick="assignStandIn(true)">Clear</button></div>
+    </div>
+    <div class="card" id="roTeam" style="margin-top:12px"></div>
+  </section>
+
+  <section class="view" id="v-users">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 style="flex:1">Volunteers &amp; Admins</h2><button class="btn sm" onclick="openUserForm(null)"><i data-ic="plus"></i>Add</button></div>
+    <div class="card" id="usList"></div>
+  </section>
+
+  <section class="view" id="v-userform">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2 id="ufTitle">Add Volunteer</h2></div>
+    <div class="card">
+      <div id="ufPhotoBox" style="text-align:center">
+        <div class="photo" id="ufPhoto"></div>
+        <input type="file" id="ufFile" accept="image/*" capture="user" class="hide" onchange="pickUserPhoto(this)">
+        <button class="btn alt sm" style="display:inline-flex" onclick="document.getElementById('ufFile').click()"><i data-ic="camera"></i>Take / Choose Photo</button>
+      </div>
+      <div id="ufPhotoNote" class="muted hide" style="text-align:center">Save the volunteer first, then open again to add a photo.</div>
+      <label>Name *</label><input id="ufName" maxlength="60">
+      <label>Mobile Number *</label><input id="ufMob" type="tel" inputmode="numeric" maxlength="13"><div id="ufCall"></div>
+      <div class="two"><div><label>Role</label><select id="ufRole"><option>Volunteer</option><option>Admin</option></select></div>
+        <div><label>Active</label><select id="ufActive"><option>Yes</option><option>No</option></select></div></div>
+      <label id="ufPinL">4-Digit PIN *</label><input id="ufPin" type="tel" inputmode="numeric" maxlength="4">
+      <div class="muted" style="margin-top:8px">Changing Role, Mobile, PIN Or Active Status Logs This Person Out Of All Phones.</div>
+      <button class="btn" onclick="saveUser()">Save Volunteer</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-settings">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Settings</h2></div>
+    <div class="card">
+      <label style="margin-top:0">Maximum Packets Per Person</label><input id="stMax" type="number" min="1" max="10">
+      <input id="stDef" type="hidden">
+      <label>Distribution Time (For Duty Reminders)</label><input id="stDist" type="time">
+      <label>Cover Opens (Minutes Before Distribution)</label><input id="stCover" type="number" min="0" max="180">
+      <div class="muted">If the duty volunteer has not checked in by then, other volunteers can cover. Distribution time can be changed anytime (e.g. 8:30 PM in winter).</div>
+      <label>Days A Phone Stays Logged In</label><input id="stDays" type="number" min="1" max="90">
+      <button class="btn" onclick="saveSettings()">Save Settings</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-pin">
+    <div class="sub"><button class="back" onclick="goBack()"><i data-ic="back"></i></button><h2>Change PIN</h2></div>
+    <div class="card">
+      <label style="margin-top:0">Current PIN</label><input id="cpOld" type="password" inputmode="numeric" maxlength="4">
+      <label>New PIN</label><input id="cpNew" type="password" inputmode="numeric" maxlength="4">
+      <label>Repeat New PIN</label><input id="cpNew2" type="password" inputmode="numeric" maxlength="4">
+      <button class="btn" onclick="changePin()">Change PIN</button>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"><div class="fc">
+  <div class="fb"><img id="fLogo" class="hide" alt=""><div><b>Living Humanity</b><div class="muted" id="fAddr"></div></div></div>
+  <div id="fPh"></div>
+  <div class="soc" id="fSoc"></div>
+  <div class="copy">Roti Bank Park Circus · A Living Humanity Initiative</div>
+  <div class="copy credit" id="fCredit">Developed by Faiz Anwar · Version 14</div>
+</div></footer>
+
+<div id="regbar"><div class="in">
+  <div class="t"><div><b id="tServed">0</b>Served</div><div><b id="tPk">0</b>Packets</div><div><b id="tWalk">0</b>Balance</div></div>
+  <button class="btn" id="rSave" onclick="saveRegister()">Save</button>
+</div></div>
+
+<nav id="bnav"><div class="in">
+  <button data-tab="home" onclick="goTab('home')"><span class="pill"><i data-ic="home"></i></span>Home</button>
+  <button data-tab="reg" onclick="goTab('reg')"><span class="pill"><i data-ic="clip"></i></span>Register</button>
+  <button data-tab="bens" onclick="goTab('bens')"><span class="pill"><i data-ic="users"></i></span>People</button>
+  <button data-tab="food" onclick="goTab('food')"><span class="pill"><i data-ic="basket"></i></span>Food</button>
+  <button data-tab="more" onclick="goTab('more')"><span class="pill"><i data-ic="menu"></i></span>More</button>
+</div></nav>
+
+<div id="foodbar"><div class="in">
+  <div class="t" id="fdBar"></div>
+  <button class="btn" id="fSave" onclick="saveFood()">Save</button>
+</div></div>
+
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>
+<div id="busy"><div></div></div>
+<div id="toast"></div>
+
+<script>
+/* ================= icons ================= */
+var IC = {
+  home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  clip:'M9 3h6v3H9zM9 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-3M9 13l2 2 4-4',
+  users:'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6',
+  heart:'M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z',
+  menu:'M4 6h16M4 12h16M4 18h16',
+  cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  swap:'M4 8h15l-3-3M20 16H5l3 3',
+  search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',
+  plus:'M12 5v14M5 12h14',
+  back:'M15 18l-6-6 6-6',
+  chev:'M9 18l6-6-6-6',
+  camera:'M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
+  down:'M12 3v12M7 10l5 5 5-5M5 21h14',
+  share:'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+  copy:'M9 9h11v11H9zM5 15H4V4h11v1',
+  bank:'M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',
+  key:'M15 7a4 4 0 1 1-3.9 4.9L4 19v2h3v-2h2v-2h2l1.1-1.1M16 9h.01',
+  logout:'M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9',
+  shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
+  phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z',
+  mail:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6',
+  globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+  basket:'M3 10h18l-2 10H5zM7.5 10 12 4l4.5 6M9 14v3M15 14v3',
+  rupee:'M6 4h12M6 9h12M9 4c6 0 6 10 0 10H6l8 7',
+  truck:'M2 6h12v10H2zM14 10h4l3 3v3h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+  tag:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',
+  receipt:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+  list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8zM10 20a2 2 0 0 0 4 0',
+  ban:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8',
+  check:'M4 12.5 9 17.5 20 6.5',
+  pin:'M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
+  doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7'
+};
+var ICF = {
+  fb:'M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.6 0-4.4 2.7-4.4 4.5v2H7.5v3.8h2.1V22h4.4v-9.7h3l.4-3.8z',
+  wa:'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.6 7.2c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4z'
+};
+function ic(n, cls){ if (ICF[n]) return '<svg class="i fill ' + (cls||'') + '" viewBox="0 0 24 24"><path d="' + ICF[n] + '"/></svg>'; return '<svg class="i ' + (cls||'') + '" viewBox="0 0 24 24"><path d="' + (IC[n]||'') + '"/></svg>'; }
+document.querySelectorAll('i[data-ic]').forEach(function(el){ var t = document.createElement('span'); t.innerHTML = ic(el.getAttribute('data-ic'), el.className); el.replaceWith(t.firstChild); });
+
+/* ================= state & utils ================= */
+var CLIENT_VERSION = '14';
+var TOKEN = null, ME = null, INFO = null, HOME = null, REG = null, REG_ORIG = null, BENS = [], ROSTER = null, USERS = [];
+var FOOD = null, FOOD_ORIG = null, FDIRTY = false, ACC = null, EXP = null, RATES = null, PARTIES = null, DEFS = null;
+var DIRTY = false, CUR = '', CUR_BEN = null, CUR_USER = null, PEND_PHOTO = null, QR = null, EXIT_ARMED = false, PROG = 0;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function clone(o){ return o ? JSON.parse(JSON.stringify(o)) : o; }
+function toast(msg, isErr){ var t = $('toast'); t.textContent = msg; t.className = isErr ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function(){ t.style.display = 'none'; }, isErr ? 5000 : 2600); }
+function busy(on){ $('busy').style.display = on ? 'flex' : 'none'; }
+function progress(on){ PROG = Math.max(0, PROG + (on ? 1 : -1)); $('prog').classList.toggle('on', PROG > 0); }
+function initials(n){ return esc(String(n || '?').split(/\s+/).map(function(w){ return w[0] || ''; }).join('').slice(0, 2).toUpperCase()); }
+function avatar(b){ return '<div class="av">' + (b.Thumb ? '<img src="' + esc(b.Thumb) + '" alt="">' : initials(b.Name)) + '</div>'; }
+function saveCache(){ store('rb_cache2', JSON.stringify({ info: INFO, home: HOME, bens: BENS, roster: ROSTER, reg: DIRTY ? REG_ORIG : REG, food: FDIRTY ? FOOD_ORIG : FOOD })); }
+function loadCache(){ try { var c = JSON.parse(load('rb_cache2') || '{}'); INFO = c.info || null; HOME = c.home || null; BENS = c.bens || []; ROSTER = c.roster || null; if (c.reg){ REG = c.reg; REG_ORIG = clone(c.reg); } if (c.food){ FOOD = c.food; FOOD_ORIG = clone(c.food); } if (HOME) ME = HOME.user; } catch(e){} }
+
+/* server call → Promise; errors carry .code */
+var GAS = !!(window.google && google.script && google.script.run);   // true when served by Apps Script
+var API_URL = window.RB_API || '';                                   // set in config.js when hosted on GitHub Pages
+function call(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (!GAS) return callApi(fn, args);
+  return new Promise(function(resolve, reject){
+    var runner = google.script.run;
+    if (typeof runner[fn] !== 'function'){
+      var ue = new Error('This needs the latest server code. Owner: paste the new Code.gs, Save, then Deploy → Manage deployments → Edit → New version.');
+      ue.code = 'OLD'; showVerWarn(); return reject(ue);
+    }
+    runner.withSuccessHandler(function(r){
+      if (r && r.ok) return resolve(r.data);
+      var e = new Error(r ? r.error : 'Unknown error'); e.code = r ? r.code : 'ERR';
+      if (e.code === 'SESSION') localLogout(e.message);
+      reject(e);
+    }).withFailureHandler(function(){ var e = new Error('Network problem. Check your internet and try again.'); e.code = 'NET'; reject(e); })[fn].apply(null, args);
+  });
+}
+/* v14: same server functions over the JSON API (pages on GitHub Pages) */
+function callApi(fn, args){
+  var fail = function(code, msg){ var e = new Error(msg); e.code = code; return e; };
+  if (!/^https:\/\/script\.google\.com\//.test(API_URL)) return Promise.reject(fail('ERR', 'App link not set. Owner: put the Apps Script web app link in config.js.'));
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 60000);
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), signal: ctl ? ctl.signal : undefined, redirect: 'follow' })
+    .then(function(res){ return res.json(); })
+    .then(function(r){
+      clearTimeout(timer);
+      if (r && r.ok) return r.data;
+      if (r && /Unknown action/.test(r.error || '')){ showVerWarn(); throw fail('OLD', 'This needs the latest server code (version 14). Owner: paste the new Code.gs and deploy a new version.'); }
+      var e = fail(r ? r.code : 'ERR', r ? r.error : 'Unknown error');
+      if (e.code === 'SESSION') localLogout(e.message);
+      throw e;
+    }, function(err){
+      clearTimeout(timer);
+      if (err && err.code) throw err;
+      throw fail('NET', 'Network problem. Check your internet and try again.');
+    });
+}
+function api(fn){ return call.apply(null, [fn, TOKEN].concat(Array.prototype.slice.call(arguments, 1))); }
+/* blocking (for saves) */
+function run(p, okMsg){ busy(true); return p.then(function(d){ busy(false); if (okMsg) toast(okMsg); return d; }, function(e){ busy(false); if (e.code !== 'SESSION') toast(e.message, true); throw e; }); }
+/* background refresh (thin bar, no blocking) */
+function bg(p){ progress(true); return p.then(function(d){ progress(false); return d; }, function(e){ progress(false); if (e.code !== 'SESSION') toast(e.message, true); throw e; }); }
+
+/* ================= navigation & back button ================= */
+var TAB_OF = { 'v-home':'home','v-reg':'reg','v-food':'food','v-bens':'bens','v-benform':'bens','v-donate':'more','v-more':'more','v-roster':'more','v-users':'more','v-userform':'more','v-settings':'more','v-pin':'more','v-acc':'more','v-exp':'more','v-rates':'more','v-parties':'more','v-defaults':'more','v-closed':'more','v-reports':'more','v-rems':'more','v-money':'more' };
+var FOOT_ON = { 'v-login':1, 'v-home':1, 'v-donate':1, 'v-more':1 };
+var HIST = (window.google && google.script && google.script.history) ? google.script.history : null;
+function pushState(v){ try { if (HIST) HIST.push({ v: v }, {}, v); else history.pushState({ v: v }, '', '#' + v); } catch(e){} }
+function nav(id, fromHistory){
+  if (CUR === 'v-reg' && id !== 'v-reg' && DIRTY){
+    if (!confirm('You have unsaved changes in the register. Leave without saving?')){ if (fromHistory) pushState('v-reg'); return false; }
+    DIRTY = false; REG = clone(REG_ORIG);
+  }
+  if (CUR === 'v-food' && id !== 'v-food' && FDIRTY){
+    if (!confirm('You have unsaved food changes. Leave without saving?')){ if (fromHistory) pushState('v-food'); return false; }
+    FDIRTY = false; FOOD = clone(FOOD_ORIG);
+  }
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id === id); });
+  var logged = !!TOKEN;
+  document.body.classList.toggle('nav', logged && id !== 'v-login');
+  document.body.classList.toggle('regbar', id === 'v-reg' && !!REG && REG.canEdit);
+  document.body.classList.toggle('foodbar', id === 'v-food' && !!FOOD && FOOD.canEdit);
+  $('foot').classList.toggle('on', !!FOOT_ON[id]);
+  $('dnBackLogin').classList.toggle('hide', logged);
+  var tab = TAB_OF[id];
+  document.querySelectorAll('#bnav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+  if (!fromHistory && id !== CUR) pushState(id);
+  CUR = id; window.scrollTo(0, 0);
+  return true;
+}
+/* Back icon: use browser history; if that does not move (e.g. Rates), go to the parent screen */
+var PARENT = { 'v-benform':'v-bens', 'v-userform':'v-users', 'v-donate':'v-more' };
+function goBack(){
+  var from = CUR;
+  try { history.back(); } catch(e){}
+  setTimeout(function(){ if (CUR === from) nav(!TOKEN ? 'v-login' : (PARENT[from] || (TAB_OF[from] === 'more' ? 'v-more' : 'v-home'))); }, 450);
+}
+function onHistory(state){
+  var v = state && state.v;
+  if (!v || v === 'root'){
+    if (EXIT_ARMED){ history.back(); return; }
+    EXIT_ARMED = true; setTimeout(function(){ EXIT_ARMED = false; }, 2000);
+    toast('Press Back Again To Exit');
+    nav(TOKEN ? 'v-home' : 'v-login', true); pushState(CUR);
+    return;
+  }
+  if (!TOKEN && v !== 'v-donate') v = 'v-login';
+  nav(v, true);
+}
+if (HIST) HIST.setChangeHandler(function(e){ onHistory(e.state); });
+else window.addEventListener('popstate', function(e){ onHistory(e.state); });
+window.addEventListener('beforeunload', function(e){ if (DIRTY || FDIRTY){ e.preventDefault(); e.returnValue = ''; } });
+
+function goTab(t){
+  if (t === 'home') openHome();
+  else if (t === 'reg') openRegister(HOME ? HOME.date : '');
+  else if (t === 'bens') openBens();
+  else if (t === 'food') openFood(HOME ? HOME.date : '');
+  else if (t === 'more') { $('mAdmin').classList.toggle('hide', !(ME && ME.Role === 'Admin')); renderProfile(); nav('v-more'); }
+}
+
+/* ================= clock ================= */
+function tick(){
+  var d = new Date(), tz = 'Asia/Kolkata';
+  var v = {
+    day: d.toLocaleDateString('en-IN', { weekday: 'long', timeZone: tz }),
+    date: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }),
+    time: d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).toUpperCase()
+  };
+  document.querySelectorAll('[data-clk]').forEach(function(el){ el.textContent = v[el.getAttribute('data-clk')]; });
+  var sd = (INFO && INFO.startDate) || '2016-10-16', td = d.toLocaleDateString('en-CA', { timeZone: tz });
+  var sinceTxt = 'Serving Since <b>' + esc(fmtDate(sd)) + '</b> · ' + esc(since(sd, td));
+  document.querySelectorAll('[data-since]').forEach(function(el){ el.innerHTML = sinceTxt; });
+  var A = sd.split('-').map(Number), B = td.split('-').map(Number);
+  var days = Math.round((Date.UTC(B[0], B[1] - 1, B[2]) - Date.UTC(A[0], A[1] - 1, A[2])) / 864e5);
+  var dot = sd.split('-').reverse().join('.');
+  document.querySelectorAll('[data-days]').forEach(function(el){ el.textContent = days.toLocaleString('en-IN'); });
+  document.querySelectorAll('[data-ringtxt]').forEach(function(el){ el.textContent = 'SERVING SINCE ' + dot + ' • ROTI BANK •'; });
+  dutyAlert(d);
+}
+function since(a, b){
+  var A = a.split('-').map(Number), B = b.split('-').map(Number);
+  var y = B[0] - A[0], m = B[1] - A[1], dd = B[2] - A[2];
+  if (dd < 0){ m--; dd += new Date(Date.UTC(B[0], B[1] - 1, 0)).getUTCDate(); }
+  if (m < 0){ y--; m += 12; }
+  var pl = function(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); };
+  return pl(y, 'Year') + ', ' + pl(m, 'Month') + ', ' + pl(dd, 'Day');
+}
+var ALERTED = {};
+function dutyAlert(d){
+  var md = HOME && HOME.myDuty; if (!md || !md.todayIsMine || HOME.closed || !TOKEN) return;
+  var p = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).split(':').map(Number);
+  var t = String(md.time).split(':').map(Number), left = (t[0] * 60 + t[1]) - (p[0] * 60 + p[1]);
+  [30, 15].forEach(function(th){
+    var k = HOME.date + '_' + th;
+    if (left <= th && left > th - 15 && !ALERTED[k]){
+      ALERTED[k] = 1; toast('⏰ Your Roti Bank duty starts in ' + left + ' min (' + fmtTime(md.time) + ')');
+      try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch(e){}
+    }
+  });
+}
+function fmtTime(hm){ var p = String(hm || '').split(':').map(Number); if (p.length < 2) return hm; var h = p[0] % 12 || 12; return h + ':' + String(p[1]).padStart(2, '0') + (p[0] < 12 ? ' AM' : ' PM'); }
+setInterval(tick, 20000);
+
+/* ================= start ================= */
+function start(){
+  loadCache(); applyInfo(); tick();
+  TOKEN = load('rb_token');
+  try { if (HIST) HIST.replace({ v: 'root' }, {}, ''); else history.replaceState({ v: 'root' }, ''); } catch(e){}
+  if (TOKEN){ renderHome(); nav('v-home'); boot(); appToken(); }
+  else { nav('v-login'); call('getPublicInfo').then(function(i){ INFO = i; applyInfo(); saveCache(); }).catch(function(){}); }
+}
+function boot(){
+  bg(api('getBootstrap')).then(function(b){
+    HOME = b.home; ME = b.home.user; INFO = b.info; BENS = b.bens; ROSTER = b.roster;
+    if (!DIRTY){ REG = b.reg; REG_ORIG = clone(b.reg); }
+    if (!FDIRTY && b.food){ FOOD = b.food; FOOD_ORIG = clone(b.food); }
+    if (CUR === 'v-food' && !FDIRTY) renderFood();
+    applyInfo(); renderHome(); tick();
+    if (CUR === 'v-reg' && !DIRTY) renderReg();
+    if (CUR === 'v-bens') renderBens();
+    saveCache();
+  }).catch(function(){});
+}
+/* v13: Android app – give it the login so it can check for alarms in the background; native printing */
+function appToken(){ try { if (window.RotiBankApp && TOKEN) RotiBankApp.setToken(TOKEN); } catch(e){} }
+function printReport(){ try { if (window.RotiBankApp){ RotiBankApp.print(); return; } } catch(e){} window.print(); }
+function showVerWarn(){
+  $('verWarn').textContent = '⚠ Update incomplete: the server code is older than the app screens. Owner: paste the latest Code.gs, Save, then Deploy → Manage deployments → ✏️ → New version → Deploy.';
+  $('verWarn').classList.remove('hide');
+}
+function applyInfo(){
+  var i = INFO; if (!i) return;
+  if (TOKEN && i.ver !== CLIENT_VERSION) showVerWarn(); else $('verWarn').classList.add('hide');
+  $('hOrg').textContent = i.org; $('hTag').textContent = i.tagline;
+  if (i.logoRotiBank){ $('hLogo').src = i.logoRotiBank; $('hLogo').classList.remove('hide'); $('hLogoPh').classList.add('hide'); $('lLogo').src = i.logoRotiBank; $('lLogo').classList.remove('hide'); }
+  if (i.logoLH){ $('fLogo').src = i.logoLH; $('fLogo').classList.remove('hide'); }
+  $('fAddr').textContent = i.address || '';
+  $('fPh').innerHTML = String(i.contacts || '').split('|').map(function(p){
+    var m = p.match(/(\+?\d[\d\s-]{7,}\d)/); if (!m) return '';
+    var label = p.replace(m[1], '').replace(/[:\-–]/g, '').trim(), num = m[1].trim(), tel = num.replace(/[^\d+]/g, '');
+    if (tel[0] !== '+' && tel.length === 10) tel = '+91' + tel;
+    return '<a class="fph" href="tel:' + esc(tel) + '">' + ic('phone') + '<span>' + esc(label) + '</span><b>' + esc(num) + '</b></a>';
+  }).join('');
+  var L = i.links || {}, so = [];
+  if (L.fbRB) so.push(['fb', '#1877F2', L.fbRB, 'Roti Bank']);
+  if (L.fbLH) so.push(['fb', '#1877F2', L.fbLH, 'Living Humanity']);
+  if (L.wa) so.push(['wa', '#25D366', 'https://wa.me/' + L.wa, 'WhatsApp']);
+  if (L.email) so.push(['mail', '#d4892a', 'mailto:' + L.email, 'Email']);
+  if (L.web) so.push(['globe', '#1f6b47', L.web, 'Website']);
+  $('fSoc').innerHTML = so.map(function(s){
+    var ext = s[2].indexOf('http') === 0;
+    return '<a href="' + esc(s[2]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><span class="ci" style="background:' + s[1] + '">' + ic(s[0]) + '</span>' + esc(s[3]) + '</a>';
+  }).join('');
+  $('fSoc').style.gridTemplateColumns = 'repeat(' + Math.max(so.length, 1) + ',1fr)';
+}
+
+/* ================= login ================= */
+function doLogin(){
+  run(call('login', $('lgMob').value, $('lgPin').value)).then(function(r){
+    TOKEN = r.token; ME = r.user; store('rb_token', TOKEN); $('lgPin').value = ''; appToken();
+    HOME = null; nav('v-home'); renderHome(); boot();
+  }).catch(function(){});
+}
+function localLogout(msg){
+  TOKEN = null; ME = null; HOME = null; REG = null; REG_ORIG = null; BENS = []; ROSTER = null; DIRTY = false;
+  FOOD = null; FOOD_ORIG = null; FDIRTY = false; ACC = EXP = RATES = PARTIES = DEFS = null; USERS = [];
+  store('rb_token', null); store('rb_cache2', null); applyInfo();
+  try { if (window.RotiBankApp) RotiBankApp.clearToken(); } catch(e){}
+  nav('v-login'); if (msg) toast(msg, true);
+}
+function doLogout(){ if (!confirm('Log out of this phone?')) return; var t = TOKEN; localLogout(); call('logout', t).catch(function(){}); }
+
+/* ================= home ================= */
+function renderHome(){
+  var h = HOME;
+  $('hmName').textContent = ME ? ME.Name : ''; $('hmRole').textContent = ME ? ME.Role : '';
+  if (!h){ $('hmDuty').textContent = 'Loading…'; return; }
+  var d = h.duty;
+  var ph = h.phones || {};
+  $('hmDuty').textContent = d.dutyName || d.rosterName || 'Not Assigned';
+  $('hmDutyCall').innerHTML = '<div style="display:flex;gap:6px">' + callBtn(ph.duty) + waIcon(ph.duty) + '</div>';
+  $('hmOver').innerHTML = (d.standUid ? 'Stand-In for ' + esc(d.rosterName || '—') : '') +
+    (d.coverUid ? (d.standUid ? ' · ' : '') + '<b>Covered by ' + esc(d.coverName) + '</b>' + (d.coverAt ? ' at ' + esc(fmtTime(d.coverAt)) : '') + (ph.cover ? ' ' + telLink(ph.cover) + ' ' + waIcon(ph.cover) : '') : '');
+  renderAlerts(h); checkAlarm();
+  var th = d.dutyThumb || d.rosterThumb;
+  $('hmDutyIco').innerHTML = th ? '<img src="' + esc(th) + '" alt="">' : ic('clock');
+  var cis = d.checkins || [];
+  $('hmCI').innerHTML = cis.map(function(c){ return '<div class="ci">' + ic('pin') + '<span><b>' + esc(c.name) + '</b> at the counter · ' + esc(fmtTime(c.at)) + '</span></div>'; }).join('') ||
+    (h.closed ? '' : '<div class="ci">' + ic('pin') + '<span>Not checked in yet · Distribution ' + esc(fmtTime(h.distTime)) + '</span></div>');
+  var me = h.me || {};
+  var needCheck = !h.closed && (me.isDuty || me.isCover) && !me.checkedIn;
+  $('hmCheck').classList.toggle('hide', !needCheck);
+  $('hmCoverNote').classList.toggle('hide', !(me.isDuty && d.coverUid));
+  $('hmCoverNote').textContent = me.isDuty && d.coverUid ? d.coverName + ' is covering today. If you have reached the counter, tap I\'m Here — you can both enter data.' : '';
+  $('hmCheckTxt').textContent = me.isDuty && d.coverUid ? "I'm Here" : "I'm At The Counter";
+  $('hmTake').classList.toggle('hide', !h.takeover);
+  $('hmTakeTxt').textContent = h.takeover ? (d.dutyName ? d.dutyName + ' has not checked in yet.' : 'No duty volunteer is assigned today.') + ' If nobody is at the counter, you can cover today\'s duty.' : '';
+  $('hmServed').textContent = h.totals.served; $('hmPk').textContent = h.totals.packets; $('hmWalk').textContent = h.totals.walkins;
+  $('hmClosed').classList.toggle('hide', !h.closed);
+  if (h.closed) $('hmClosed').innerHTML = ic('ban') + '<div>Counter Closed Today<div style="font-weight:500;font-size:13.5px">' + esc(h.closed.reason) + (h.closed.from !== h.closed.to ? ' · ' + esc(fmtDate(h.closed.from)) + ' – ' + esc(fmtDate(h.closed.to)) : '') + '</div></div>';
+  renderMine(h); renderDuty(h); renderMonth(h);
+  $('hmFoodChip').innerHTML = h.food && h.food.length ? (h.foodSaved ? '<span class="chip">✓ Saved</span>' : '<span class="chip sa">Usual · Not Saved</span>') : '';
+  $('hmFood').innerHTML = homeFoodHtml(h);
+}
+function itemInfo(name){
+  var list = (FOOD && FOOD.items) || (HOME && HOME.items) || [];
+  for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
+  return { name: name, unit: 'pcs', per: 1, piece: 'pcs' };
+}
+function qtyTxt(q, item){ var it = itemInfo(item); return q + ' ' + it.unit + ' ' + item; }
+function homeFoodHtml(h){
+  var sum = h.food || [];
+  if (!sum.length) return '<div class="empty" style="padding:8px">Not Entered Yet</div>';
+  var don = sum.filter(function(x){ return x.donated; }).map(function(x){ return esc(qtyTxt(x.donated, x.item)); });
+  var pur = sum.filter(function(x){ return x.purchased; }).map(function(x){ return esc(qtyTxt(x.purchased, x.item)); });
+  var roti = sum.filter(function(x){ return x.item === 'Roti'; })[0];
+  return '<div class="frow"><span class="chip">Donated</span>' + (don.join(' · ') || '<span class="muted">None</span>') + '</div>' +
+    '<div class="frow"><span class="chip sa">Purchased</span>' + (pur.join(' · ') || '<span class="muted">None</span>') + '</div>' +
+    (roti ? '<div class="frow"><b>Total Roti: ' + esc(qtyTxt(roti.donated + roti.purchased, 'Roti')) + '</b><span class="muted">· Packets Given Today: ' + h.totals.packets + '</span></div>' : '');
+}
+function renderMine(h){
+  var md = h.myDuty;
+  $('hmMine').classList.toggle('hide', !md);
+  if (!md) return;
+  var lines = [];
+  if (md.weekdays.length) lines.push('<div class="nm">Every ' + esc(md.weekdays.join(' & ')) + ' · ' + esc(fmtTime(md.time)) + '</div>');
+  md.upcoming.forEach(function(x){ lines.push('<div class="muted">' + (x.type === 'Takeover' ? 'Take-Over' : 'Stand-In') + ': ' + esc(fmtDate(x.date)) + '</div>'); });
+  if (md.todayIsMine && !h.closed) lines.unshift('<div class="note" style="margin-top:0">You are on duty today at <b>' + esc(fmtTime(md.time)) + '</b>.</div>');
+  $('hmMineTxt').innerHTML = lines.join('');
+  $('hmIcs').href = md.icsUrl || '#'; $('hmIcs').classList.toggle('hide', !md.icsUrl);
+  $('hmGcal').innerHTML = (md.gcal || []).map(function(g){ return '<a class="btn alt" target="_blank" rel="noopener" href="' + esc(g.url) + '">' + ic('cal') + 'Add ' + esc(g.label) + ' To Google Calendar</a>'; }).join('');
+}
+function openHome(){
+  renderHome(); nav('v-home');
+  bg(api('getHome')).then(function(h){ HOME = h; ME = h.user; renderHome(); saveCache(); }).catch(function(){});
+}
+function doTakeover(){
+  var d = HOME.duty, mob = HOME.dutyMobile;
+  $('modalBox').innerHTML = '<h2>Cover Today\'s Duty?</h2>' +
+    '<div class="note">' + (d.dutyName ? '<b>' + esc(d.dutyName) + '</b> (today\'s duty) has not checked in yet. Please call first — they may be on the way.' : 'No duty volunteer is assigned today.') + '</div>' +
+    (mob ? '<a class="btn alt" href="tel:+91' + esc(mob) + '">' + ic('phone') + 'Call ' + esc(d.dutyName) + '</a>' : '') +
+    '<div class="muted" style="margin:6px 0 4px">If you cover, your name is recorded. ' + (d.dutyName ? esc(d.dutyName) + ' can still enter data if they arrive later.' : '') + '</div>' +
+    '<div class="two" style="margin-top:12px"><button class="btn alt" onclick="closeModal()">Cancel</button><button class="btn sa" onclick="confirmCover()">Yes, Cover</button></div>';
+  $('modal').style.display = 'flex';
+}
+function confirmCover(){
+  closeModal();
+  run(api('takeOver'), 'You are covering today\'s duty. Jazak Allah Khair!').then(function(){ REG = null; FOOD = null; boot(); openHome(); }).catch(function(){});
+}
+function doCheckIn(){
+  run(api('checkIn')).then(function(r){ toast(r.already ? 'Already checked in ✓' : 'Checked in at ' + fmtTime(r.at) + ' ✓'); refreshHome(); }).catch(function(){});
+}
+
+/* ================= register ================= */
+function setReg(r){ REG = r; REG_ORIG = clone(r); DIRTY = false; }
+function openRegister(date){
+  date = date || (HOME ? HOME.date : '');
+  if (DIRTY && REG && date !== REG.date){
+    if (!confirm('Discard unsaved changes?')){ $('rgDate').value = REG.date; return; }
+    DIRTY = false;
+  }
+  var cached = REG && REG.date === date;
+  if (cached){ renderReg(); } else { REG = null; $('rgList').innerHTML = '<div class="empty">Loading…</div>'; $('rgWalk').innerHTML = ''; $('rgInfo').innerHTML = ''; $('rgDate').value = date; }
+  nav('v-reg');
+  bg(api('getRegister', date)).then(function(r){
+    if (DIRTY && REG && REG.date === r.date){
+      if (String(r.version) !== String(REG_ORIG.version)) toast('Someone else just saved this register. Your save may ask you to reload.', true);
+      return;
+    }
+    setReg(r); renderReg();
+    if (HOME && r.date === HOME.date) saveCache();
+  }).catch(function(){});
+}
+function renderReg(){
+  var r = REG; if (!r) return;
+  $('rgDate').value = r.date;
+  var d = r.duty;
+  $('rgInfo').innerHTML = '<b>' + esc(r.weekday) + '</b> · Duty: <b>' + esc(d.dutyName || d.rosterName || 'Not Assigned') + '</b>' +
+    (d.coverUid ? ' · Covered by <b>' + esc(d.coverName) + '</b>' : '') +
+    '<div style="margin-top:8px">' + (r.saved ? '<span class="chip">✓ Saved</span>' : '<span class="chip sa">Not Saved Yet</span>') + (DIRTY ? ' <span class="chip red">Unsaved Changes</span>' : '') + '</div>';
+  $('rgWhy').textContent = r.why; $('rgWhy').classList.toggle('hide', r.canEdit);
+  $('rgClosed').textContent = r.closed && r.canEdit ? 'Counter is marked closed on this date (' + r.closed.reason + '). As admin you can still enter data.' : '';
+  $('rgClosed').classList.toggle('hide', !(r.closed && r.canEdit));
+  $('rgDone').textContent = r.completed && r.canEdit ? doneMsg(r.completed, r.editLeft) : '';
+  $('rgDone').classList.toggle('hide', !(r.completed && r.canEdit));
+  $('rgAddBtn').classList.toggle('hide', !r.canEdit);
+  document.body.classList.toggle('regbar', CUR === 'v-reg' && r.canEdit);
+  var q = $('rgSearch').value.trim().toLowerCase(), reg = '', walk = '', nR = 0, nW = 0;
+  var blocked = '';
+  r.rows.forEach(function(x, i){
+    if (x.Type === 'Walk-in') nW++; else nR++;
+    if (q && x.Name.toLowerCase().indexOf(q) < 0 && x.BenID.toLowerCase().indexOf(q) < 0) return;
+    if (x.Block && !(x.Packets > 0)){       // v12: blocked until a date – shown greyed at the bottom, cannot be marked
+      blocked += '<div class="br" style="opacity:.55"><div class="who" style="cursor:default">' + avatar(x) + '<div class="grow"><div class="nm">' + esc(x.Name) + '</div><div class="muted">' + esc(x.BenID) +
+        ' · <b style="color:#b91c1c">Blocked · back on ' + esc(fmtDate(x.Block.until)) + '</b>' + (x.Block.reason ? ' · ' + esc(x.Block.reason) : '') + '</div></div></div></div>';
+      return;
+    }
+    var dis = r.canEdit ? '' : ' disabled', on = x.Packets > 0;
+    var h = '<div class="br' + (on ? ' on' : '') + '"><button class="who"' + dis + ' onclick="tapRow(' + i + ')">' + avatar(x) +
+      '<div class="grow"><div class="nm">' + esc(x.Name) + '</div><div class="muted">' + ((x.Usual || 1) > 1 ? '<span class="uchip" style="margin:0 4px 0 0">Usual ' + x.Usual + '</span>' : '') + esc(x.BenID) + (on ? ' · Given' : '') + (on && x.Packets !== (x.Usual || 1) ? ' · <b>' + (x.Packets > (x.Usual || 1) ? 'Extra' : 'Less') + '</b>' : '') + '</div></div></button>' +
+      '<div class="step"><button' + dis + ' onclick="bump(' + i + ',-1)">−</button><b>' + x.Packets + '</b><button' + dis + ' onclick="bump(' + i + ',1)">+</button></div></div>';
+    if (x.Type === 'Walk-in') walk += h; else reg += h;
+  });
+ $('rgCnt').textContent = nR; $('rgWCnt').textContent = nW;
+  $('rgUsual').textContent = r.usual ? '· ' + r.usual.packets + ' packets usual' : '';
+  reg += blocked;
+  $('rgList').innerHTML = reg || '<div class="empty">' + (q ? 'No Match.' : 'No Regular Beneficiaries Yet. Add Them Under People.') + '</div>';
+  $('rgWalk').innerHTML = walk || '<div class="empty">No Flying (Walk-Ins) Added Today.</div>';
+  var t = { s: 0, p: 0, w: 0 };
+  r.rows.forEach(function(x){ if (x.Packets > 0){ t.s++; t.p += x.Packets; if (x.Type === 'Walk-in') t.w++; } });
+  var av = r.available || { total: 0 }, bal = av.total - t.p;
+  $('tServed').textContent = t.s; $('tPk').textContent = t.p;
+  $('tWalk').textContent = av.total ? (bal > 0 ? '+' + bal : bal) : '—';
+  $('rgBal').innerHTML = av.total ? '<div><b>' + av.total + '</b>Available' + (av.saved ? '' : ' (Usual)') + '</div><div><b>' + t.p + '</b>Given</div>' +
+    '<div class="' + (bal < 0 ? 'short' : (bal > 0 ? 'extra' : '')) + '"><b>' + (bal > 0 ? '+' + bal : bal) + '</b>' + (bal < 0 ? 'Short' : (bal > 0 ? 'Extra Left' : 'Balanced')) + '</div>'
+    : '<div style="flex:1">Food not entered yet — Available will show after the Food entry.</div>';
+  var b = $('rSave');
+  if (b){ var done = !DIRTY && r.saved; b.disabled = done || !r.canEdit; b.textContent = done ? 'Saved ✓' : 'Save'; }
+}
+/* warning shown when a day's duty is already completed (changes still allowed) */
+function doneMsg(c, left){ return '⚠ Duty for this day was completed by ' + c.name + (c.at ? ' at ' + fmtTime(c.at) : '') + '. Any change will alter the final record.' + (left && !(ME && ME.Role === 'Admin') ? ' You can edit for ' + left + ' more min.' : ''); }
+/* v10: a volunteer editing after completing duty is asked once per screen; admins are asked when saving */
+function editGuard(o){
+  if (!o || !o.completed || (ME && ME.Role === 'Admin') || o.okEdit) return true;
+  if (!confirm("You have already completed today's duty. Do you really want to edit?\n\nChanges are allowed until midnight.")) return false;
+  o.okEdit = true; return true;
+}
+function confirmDone(c){ if (!(ME && ME.Role === 'Admin')) return true; return !c || confirm('Duty for this day is already completed by ' + c.name + '.\n\nSaving will change the final record. Save anyway?'); }
+function tapRow(i){ if (!editGuard(REG)) return; var x = REG.rows[i]; x.Packets = x.Packets > 0 ? 0 : (x.Usual || 1); x.Present = x.Packets > 0; DIRTY = true; renderReg(); }
+function bump(i, n){
+  if (!editGuard(REG)) return;
+  var x = REG.rows[i], p = x.Packets + n;
+  if (p > REG.max){ toast('Maximum is ' + REG.max + ' packets.', true); return; }
+  if (p < 0) return;
+  x.Packets = p; x.Present = p > 0; DIRTY = true; renderReg();
+}
+function saveRegister(){
+  if (!REG) return;
+  if (!confirmDone(REG.completed)) return;
+  var date = REG.date, rows = REG.rows.map(function(x){ return { BenID: x.BenID, Present: x.Packets > 0, Packets: x.Packets }; });
+  var b = $('rSave'); if (b){ b.disabled = true; b.textContent = 'Saving…'; }
+  run(api('saveRegister', date, REG.version, rows)).then(function(res){
+    DIRTY = false; toast('Saved ✓ Served ' + res.totals.served + ', Packets ' + res.totals.packets);
+    if (res.thanks) showThanks(res.thanks);
+    if (HOME && date === HOME.date){ HOME.totals = res.totals; HOME.started = true; HOME.takeover = false; renderHome(); }
+    REG.version = res.version; REG.saved = true; REG_ORIG = clone(REG); renderReg(); saveCache();
+    openRegister(date); refreshHome();
+  }).catch(function(e){
+    // entries stay on screen after a failed save
+    if (e.code === 'CONFLICT'){
+      api('getRegister', date).then(function(g){
+        if (!REG || REG.date !== date) return;
+        REG.version = g.version; renderReg();
+        toast('Someone else saved this day. Your entries are still here – tap Save again.', true);
+      }).catch(function(){ toast('Could not refresh. Please tap Save again.', true); });
+    }
+    if (b){ b.disabled = false; b.textContent = 'Save'; }
+  });
+}
+
+/* quick add walk-in */
+function openQuickAdd(){
+  if (!editGuard(REG)) return;
+  $('modalBox').innerHTML = '<h2>Add Flying (Walk-In) / New Person</h2>' +
+    '<div class="search"><svg class="i" viewBox="0 0 24 24"><path d="' + IC.search + '"/></svg><input id="qaQ" placeholder="Type A Name" oninput="renderQA()" autocomplete="off"></div><div id="qaList"></div>' +
+    '<button class="btn alt" onclick="closeModal()">Cancel</button>';
+  $('modal').style.display = 'flex'; renderQA(); setTimeout(function(){ $('qaQ').focus(); }, 120);
+}
+function renderQA(){
+  var q = $('qaQ').value.trim(), ql = q.toLowerCase(), h = '';
+  REG.pool.forEach(function(b, i){
+    if (ql && b.Name.toLowerCase().indexOf(ql) < 0) return;
+    h += '<div class="row">' + avatar(b) + '<div class="grow"><div class="nm">' + esc(b.Name) + '</div><div class="muted">' + esc(b.BenID) + ' · Flying</div></div><button class="btn sm" onclick="addFromPool(' + i + ')">Add</button></div>';
+  });
+  if (q.length >= 2){
+    h += '<div class="card" style="margin-top:10px;background:var(--bg);box-shadow:none"><b>New Person: “' + esc(q) + '”</b><div class="two" style="margin-top:10px">' +
+      '<button class="btn sm sa" onclick="quickCreate(\'Walk-in\')">As Flying (Walk-In)</button><button class="btn alt sm" onclick="quickCreate(\'Regular\')">As Regular</button></div></div>';
+  }
+  $('qaList').innerHTML = h || '<div class="empty">Type A Name To Search Or Add.</div>';
+}
+function addFromPool(i){
+  var b = REG.pool.splice(i, 1)[0];
+  REG.rows.push({ BenID: b.BenID, Name: b.Name, Type: 'Walk-in', Thumb: b.Thumb, Usual: 1, Present: true, Packets: 1 });
+  DIRTY = true; closeModal(); renderReg();
+}
+function quickCreate(type, force){
+  var name = $('qaQ').value.trim();
+  run(api('saveBeneficiary', { Name: name, Type: type, force: !!force })).then(function(b){
+    REG.rows.push({ BenID: b.BenID, Name: b.Name, Type: b.Type, Thumb: '', Usual: b.Usual || 1, Present: true, Packets: b.Usual || 1 });
+    BENS.push(b);
+    DIRTY = true; closeModal(); renderReg(); toast('Added ' + b.Name + '. Remember to save the register.');
+  }).catch(function(e){ if (e.code === 'DUP' && confirm(e.message)) quickCreate(type, true); });
+}
+function closeModal(){ $('modal').style.display = 'none'; }
+
+/* ================= beneficiaries ================= */
+function openBens(){
+  renderBens(); nav('v-bens');
+  bg(api('listBeneficiaries')).then(function(list){ BENS = list; renderBens(); saveCache(); }).catch(function(){});
+}
+function renderBens(){
+  var q = $('bnSearch').value.trim().toLowerCase(), all = $('bnAll').checked, h = '';
+  BENS.forEach(function(b, i){
+    if (!all && b.Status !== 'Active') return;
+    if (q && (b.Name + ' ' + b.BenID + ' ' + (b.Mobile || '')).toLowerCase().indexOf(q) < 0) return;
+    var chip = (b.Status === 'Active' && b.Type !== 'Walk-in' && (b.Usual || 1) > 1 ? '<span class="uchip">' + b.Usual + ' Pkt</span> ' : '') +
+      (b.Status !== 'Active' ? '<span class="chip gr">Inactive</span>' : (b.Type === 'Walk-in' ? '<span class="chip sa">Flying</span>' : '<span class="chip">Regular</span>')) +
+      (b.Block ? ' <span class="chip red">Blocked</span>' : '');
+    h += '<div class="row tap" onclick="openBenForm(' + i + ')">' + avatar(b) +
+      '<div class="grow"><div class="nm">' + esc(b.Name) + '</div><div class="muted">' + esc(b.BenID) + (b.Mobile ? ' · ' + telLink(b.Mobile) : '') + '</div></div>' + chip + (b.Mobile ? ' ' + callBtn(b.Mobile) : '') + '</div>';
+  });
+  $('bnList').innerHTML = h || '<div class="empty">' + (BENS.length ? 'No Beneficiaries Found.' : 'Loading…') + '</div>';
+}
+function openBenForm(i){
+  CUR_BEN = i === null ? null : BENS[i]; PEND_PHOTO = null;
+  var b = CUR_BEN || { Name: '', Type: 'Regular', Mobile: '', Address: '', Notes: '' };
+  $('bfTitle').textContent = CUR_BEN ? 'Edit Beneficiary' : 'Add Beneficiary';
+  $('bfName').value = b.Name; $('bfType').value = b.Type; $('bfMob').value = b.Mobile || ''; $('bfCall').innerHTML = formCall(b.Mobile); $('bfAddr').value = b.Address || ''; $('bfNotes').value = b.Notes || '';
+  var mx = (REG && REG.max) || 3, isAdm = ME && ME.Role === 'Admin';
+  $('bfUsual').innerHTML = Array.apply(null, Array(mx)).map(function(_, k){ return '<option value="' + (k + 1) + '">' + (k + 1) + ' Packet' + (k ? 's' : '') + '</option>'; }).join('');
+  $('bfUsual').value = String(b.Usual || 1); $('bfUsual').disabled = !isAdm;
+  $('bfUsualNote').textContent = isAdm ? '' : '(Set By Admin)';
+  $('bfUsualBox').classList.toggle('hide', b.Type === 'Walk-in');
+  var other = b.Type === 'Walk-in' ? b.RegularID : b.FlyingID;
+  $('bfStatus').innerHTML = CUR_BEN ? '<span class="chip' + (b.Status === 'Active' ? '' : ' gr') + '">' + esc(b.BenID) + ' · ' + esc(b.Status) + '</span>' +
+    (other && other !== b.BenID ? ' <span class="muted">Also known as ' + esc(other) + ' (when ' + (b.Type === 'Walk-in' ? 'Regular' : 'Flying') + ')</span>' : '') : '';
+  var admin = ME && ME.Role === 'Admin';
+  $('bfBlockBox').classList.toggle('hide', !(CUR_BEN && admin && b.Status === 'Active'));
+  $('bfBlockNow').classList.toggle('hide', !b.Block); $('bfUnblock').classList.toggle('hide', !b.Block);
+  $('bfBlockNow').textContent = b.Block ? 'Blocked · can come again from ' + fmtDate(b.Block.until) + (b.Block.reason ? ' · ' + b.Block.reason : '') : '';
+  $('bfBlockUntil').value = b.Block ? b.Block.until : ''; $('bfBlockWhy').value = b.Block ? b.Block.reason : '';
+  $('bfType').disabled = !!CUR_BEN && !admin;
+  $('bfDeact').classList.toggle('hide', !(CUR_BEN && admin));
+  $('bfDeact').textContent = CUR_BEN && b.Status !== 'Active' ? 'Re-Activate' : 'Deactivate';
+  $('bfDel').classList.toggle('hide', !(CUR_BEN && admin)); $('bfDelNote').classList.toggle('hide', !(CUR_BEN && admin));
+  $('bfPhoto').innerHTML = b.Thumb ? '<img src="' + esc(b.Thumb) + '">' : ic('user');
+  nav('v-benform');
+  if (CUR_BEN && CUR_BEN.HasPhoto){
+    api('getPhoto', CUR_BEN.BenID).then(function(src){ if (src && !PEND_PHOTO && CUR === 'v-benform') $('bfPhoto').innerHTML = '<img src="' + esc(src) + '">'; }).catch(function(){});
+  }
+}
+function blockBen(on){
+  if (!CUR_BEN) return;
+  var until = on ? $('bfBlockUntil').value : '';
+  if (on && !until){ toast('Choose the date they can come again.', true); return; }
+  if (on && !confirm('Block ' + CUR_BEN.Name + ' until ' + fmtDate(until) + '?')) return;
+  run(api('setBeneficiaryBlock', CUR_BEN.BenID, until, $('bfBlockWhy').value), on ? 'Blocked ✓' : 'Unblocked ✓').then(function(){ REG = null; openBens(); }).catch(function(){});
+}
+function resize(img, max, q){
+  var s = Math.min(1, max / Math.max(img.width, img.height));
+  var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+function pickPhoto(inp){
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      PEND_PHOTO = { full: resize(img, 900, 0.75), thumb: resize(img, 96, 0.6) };
+      $('bfPhoto').innerHTML = '<img src="' + PEND_PHOTO.full + '">'; toast('Photo ready. Tap Save.');
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f); inp.value = '';
+}
+function saveBen(force){
+  var o = { BenID: CUR_BEN ? CUR_BEN.BenID : '', Name: $('bfName').value, Type: $('bfType').value, Mobile: $('bfMob').value, Address: $('bfAddr').value, Notes: $('bfNotes').value, force: !!force };
+  if (ME && ME.Role === 'Admin') o.Usual = $('bfUsual').value;
+  busy(true);
+  api('saveBeneficiary', o).then(function(b){
+    if (!PEND_PHOTO) return b;
+    return api('uploadPhoto', b.BenID, PEND_PHOTO.full, PEND_PHOTO.thumb).then(function(){ b.Thumb = PEND_PHOTO.thumb; b.HasPhoto = true; return b; });
+  }).then(function(b){
+    busy(false); PEND_PHOTO = null; toast('Saved ✓');
+    var k = -1; BENS.forEach(function(x, i){ if (x.BenID === b.BenID) k = i; });
+    if (k >= 0){ if (!b.Thumb) b.Thumb = BENS[k].Thumb; if (b.HasPhoto === false && BENS[k].HasPhoto) b.HasPhoto = true; BENS[k] = b; } else BENS.push(b);
+    BENS.sort(function(a, c){ return a.Name.localeCompare(c.Name); });
+    REG = null; openBens();
+  }).catch(function(e){ busy(false); if (e.code === 'DUP'){ if (confirm(e.message)) saveBen(true); } else if (e.code !== 'SESSION') toast(e.message, true); });
+}
+function toggleBenStatus(){
+  var to = CUR_BEN.Status === 'Active' ? 'Inactive' : 'Active';
+  if (!confirm((to === 'Inactive' ? 'Deactivate ' : 'Re-activate ') + CUR_BEN.Name + '? Past records are kept.')) return;
+  run(api('setBeneficiaryStatus', CUR_BEN.BenID, to), 'Updated ✓').then(function(){ CUR_BEN.Status = to; REG = null; openBens(); }).catch(function(){});
+}
+
+/* ================= donate ================= */
+function bankText(){
+  var b = (INFO && INFO.bank) || {};
+  return 'Donate to Roti Bank Park Circus (Living Humanity)\n' +
+    'Account Name: ' + (b.name || '') + '\nSavings A/c No.: ' + (b.acno || '') + '\nBank: ' + (b.bank || '') +
+    '\nIFSC: ' + (b.ifsc || '') + '\nUPI ID: ' + (b.upi || '');
+}
+function openDonate(){
+  $('dnText').textContent = bankText();
+  nav('v-donate');
+  if (!QR) QR = load('rb_qr');
+  if (QR) $('dnQrBox').innerHTML = '<img src="' + QR + '" alt="Donation QR code">';
+  if (!INFO || INFO.hasQr !== false){
+    call('getQrImage').then(function(q){
+      if (!q){ $('dnQrBox').innerHTML = '<div class="qrph">QR Not Set Up Yet</div>'; return; }
+      if (q !== QR){ QR = q; store('rb_qr', q); $('dnQrBox').innerHTML = '<img src="' + QR + '" alt="Donation QR code">'; }
+    }).catch(function(){ if (!QR) $('dnQrBox').innerHTML = '<div class="qrph">Could Not Load QR</div>'; });
+  }
+}
+function dataToBlob(d){ var p = d.split(','), mime = p[0].split(':')[1].split(';')[0], bin = atob(p[1]), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: mime }); }
+function saveQr(){
+  if (!QR){ toast('QR is still loading.', true); return; }
+  try {
+    var url = URL.createObjectURL(dataToBlob(QR)), a = document.createElement('a');
+    a.href = url; a.download = 'RotiBank_Donation_QR.png'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast('QR saved to Downloads.');
+  } catch(e){ toast('Long-press the QR image and choose "Save image".', true); }
+}
+function shareQr(){
+  if (!QR){ toast('QR is still loading.', true); return; }
+  try {
+    var file = new File([dataToBlob(QR)], 'RotiBank_Donation_QR.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      navigator.share({ files: [file], title: 'Roti Bank Donation QR', text: bankText() }).catch(function(e){ if (e && e.name !== 'AbortError') shareBank(); });
+      return;
+    }
+  } catch(e){}
+  toast('Image sharing is not supported here. Sharing the details instead.');
+  shareBank();
+}
+function shareBank(){
+  var t = bankText();
+  if (navigator.share){ navigator.share({ title: 'Donate to Roti Bank', text: t }).catch(function(e){ if (e && e.name !== 'AbortError') window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); }); return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
+}
+function copyBank(){ copyText(bankText()); }
+function copyText(t){
+  var done = function(){ toast('Bank details copied ✓'); };
+  var fallback = function(){ var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch(e){ toast('Please long-press the details to copy.', true); } a.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+}
+
+/* ================= roster ================= */
+function openRoster(){
+  renderRoster(); nav('v-roster');
+  bg(api('getRoster')).then(function(r){ ROSTER = r; renderRoster(); saveCache(); }).catch(function(){});
+}
+function renderRoster(){
+  var r = ROSTER; if (!r){ $('roList').innerHTML = '<div class="empty">Loading…</div>'; return; }
+  var admin = ME && ME.Role === 'Admin', h = '';
+  var opts = '<option value="">— Not Assigned —</option>' + r.users.map(function(u){ return '<option value="' + esc(u.UserID) + '">' + esc(u.Name) + '</option>'; }).join('');
+  var today = HOME ? HOME.weekday : '';
+  r.days.forEach(function(d){
+    h += '<div class="row">' + (d.UserID ? avatar({ Thumb: d.Thumb, Name: d.Name }) : '') + '<div class="grow"><b>' + esc(d.Weekday) + '</b>' + (d.Weekday === today ? ' <span class="chip sa">Today</span>' : '') + '</div>' +
+      (admin ? '<select data-wd="' + esc(d.Weekday) + '" style="width:56%">' + opts + '</select>' : '<div class="nm">' + esc(d.Name || '—') + '</div>' + (d.Mobile ? ' ' + callBtn(d.Mobile) : '')) + '</div>';
+  });
+  $('roList').innerHTML = h;
+  if (admin){
+    r.days.forEach(function(d){ var s = document.querySelector('select[data-wd="' + d.Weekday + '"]'); if (s) s.value = d.UserID; });
+    $('siUser').innerHTML = r.users.map(function(u){ return '<option value="' + esc(u.UserID) + '">' + esc(u.Name) + '</option>'; }).join('');
+    if (!$('siDate').value) $('siDate').value = HOME ? HOME.date : '';
+  }
+  $('roSave').classList.toggle('hide', !admin); $('roStand').classList.toggle('hide', !admin);
+  var team = r.team || [];
+  $('roTeam').innerHTML = '<h3>Volunteers – Tap To Call <span class="chip">' + team.length + '</span></h3>' + (team.map(function(u){
+    return '<div class="row">' + avatar(u) + '<div class="grow"><div class="nm">' + esc(u.Name) + '</div><div class="muted">' + esc(u.Mobile) + (u.Role === 'Admin' ? ' · Admin' : '') + '</div></div>' + callBtn(u.Mobile) + '</div>';
+  }).join('') || '<div class="empty">No Volunteers Yet.</div>');
+}
+function callBtn(m){ return m ? '<a class="vcall" href="tel:+91' + esc(m) + '" onclick="event.stopPropagation()" aria-label="Call">' + ic('phone') + '</a>' : ''; }
+function saveRoster(){
+  var m = {}; document.querySelectorAll('select[data-wd]').forEach(function(s){ m[s.getAttribute('data-wd')] = s.value; });
+  run(api('saveRoster', m), 'Roster saved ✓').then(function(){ boot(); }).catch(function(){});
+}
+function assignStandIn(clear){
+  var d = $('siDate').value; if (!d){ toast('Choose a date.', true); return; }
+  run(api('assignStandIn', d, clear ? '' : $('siUser').value), clear ? 'Stand-in cleared ✓' : 'Stand-in assigned ✓').then(function(){ boot(); }).catch(function(){});
+}
+
+/* ================= admin: users ================= */
+function openUsers(){
+  if (USERS.length) renderUsers(); else $('usList').innerHTML = '<div class="empty">Loading…</div>';
+  nav('v-users');
+  bg(api('listUsers')).then(function(list){ USERS = list; renderUsers(); }).catch(function(){});
+}
+function renderUsers(){
+  var h = '';
+  USERS.forEach(function(u, i){
+    var chip = u.Active !== 'Yes' ? '<span class="chip gr">Inactive</span>' : (u.Role === 'Admin' ? '<span class="chip sa">Admin</span>' : '<span class="chip">Volunteer</span>');
+    h += '<div class="row tap" onclick="openUserForm(' + i + ')">' + avatar(u) + '<div class="grow"><div class="nm">' + esc(u.Name) + '</div><div class="muted">' + esc(u.Mobile) + '</div></div>' + chip + ' ' + callBtn(u.Mobile) + '</div>';
+  });
+  $('usList').innerHTML = h || '<div class="empty">No Users Yet.</div>';
+}
+function openUserForm(i){
+  CUR_USER = i === null ? null : USERS[i];
+  var u = CUR_USER || { Name: '', Mobile: '', Role: 'Volunteer', Active: 'Yes' };
+  $('ufTitle').textContent = CUR_USER ? 'Edit Volunteer' : 'Add Volunteer';
+  $('ufName').value = u.Name; $('ufMob').value = u.Mobile; $('ufCall').innerHTML = formCall(u.Mobile); $('ufRole').value = u.Role; $('ufActive').value = u.Active; $('ufPin').value = '';
+  $('ufPinL').textContent = CUR_USER ? 'New PIN (Leave Blank To Keep)' : '4-Digit PIN *';
+  $('ufPhotoBox').classList.toggle('hide', !CUR_USER); $('ufPhotoNote').classList.toggle('hide', !!CUR_USER);
+  $('ufPhoto').innerHTML = u.Thumb ? '<img src="' + esc(u.Thumb) + '">' : ic('user');
+  nav('v-userform');
+}
+function saveUser(){
+  var o = { UserID: CUR_USER ? CUR_USER.UserID : '', Name: $('ufName').value, Mobile: $('ufMob').value, Role: $('ufRole').value, Active: $('ufActive').value, Pin: $('ufPin').value };
+  run(api('saveUser', o), 'Saved ✓').then(function(){ openUsers(); }).catch(function(){});
+}
+
+/* ================= admin: settings ================= */
+function openSettings(){
+  nav('v-settings');
+  bg(api('getAppSettings')).then(function(s){ $('stMax').value = s.MAX_PACKETS; $('stDef').value = s.DEFAULT_PACKETS; $('stCover').value = s.COVER_MIN; $('stDays').value = s.SESSION_DAYS; $('stDist').value = s.DIST_TIME; }).catch(function(){});
+}
+function saveSettings(){
+  run(api('saveAppSettings', { MAX_PACKETS: $('stMax').value, DEFAULT_PACKETS: $('stDef').value, COVER_MIN: $('stCover').value, SESSION_DAYS: $('stDays').value, DIST_TIME: $('stDist').value }), 'Settings saved ✓').then(function(){ REG = null; boot(); }).catch(function(){});
+}
+
+/* ================= change PIN ================= */
+function changePin(){
+  if ($('cpNew').value !== $('cpNew2').value){ toast('New PINs do not match.', true); return; }
+  run(api('changePin', $('cpOld').value, $('cpNew').value), 'PIN changed ✓').then(function(r){
+    TOKEN = r.token; store('rb_token', TOKEN); appToken(); $('cpOld').value = $('cpNew').value = $('cpNew2').value = ''; openHome();
+  }).catch(function(){});
+}
+
+/* ================= helpers (Phase 3) ================= */
+function money(n){ return n == null || n === '' ? '—' : '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+function fmtDate(d){ if (!d) return ''; var p = d.split('-'); var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(p[1]) - 1]; return Number(p[2]) + ' ' + m + ' ' + p[0]; }
+function fmtMonth(m){ var p = String(m).split('-'); return ['January','February','March','April','May','June','July','August','September','October','November','December'][Number(p[1]) - 1] + ' ' + p[0]; }
+function thisMonth(){ return (HOME ? HOME.date : new Date().toISOString().slice(0, 10)).slice(0, 7); }
+/* generic bottom-sheet form */
+function formModal(o){
+  var h = '<h2>' + esc(o.title) + '</h2>' + (o.note ? '<div class="note">' + o.note + '</div>' : '');
+  o.fields.forEach(function(f){
+    h += '<label>' + esc(f.label) + '</label>';
+    if (f.type === 'select') h += '<select id="mf_' + f.id + '">' + f.options.map(function(op){ return '<option value="' + esc(op[0]) + '"' + (String(op[0]) === String(f.value) ? ' selected' : '') + '>' + esc(op[1]) + '</option>'; }).join('') + '</select>';
+    else h += '<input id="mf_' + f.id + '" type="' + (f.type || 'text') + '"' + (f.type === 'number' ? ' inputmode="decimal" step="any"' : '') + ' value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '">';
+  });
+  h += (o.extra || '') + '<div class="two" style="margin-top:16px"><button class="btn alt" onclick="closeModal()">Cancel</button><button class="btn" id="mfSave">' + esc(o.saveText || 'Save') + '</button></div>';
+  $('modalBox').innerHTML = h; $('modal').style.display = 'flex';
+  o.fields.forEach(function(f){ if (f.onchange) $('mf_' + f.id).onchange = f.onchange; });
+  $('mfSave').onclick = function(){
+    var v = {}; o.fields.forEach(function(f){ v[f.id] = $('mf_' + f.id).value; });
+    var r = o.onSave(v);
+    if (r && r.then) r.then(function(x){ if (x !== false) closeModal(); }, function(){});
+    else if (r !== false) closeModal();
+  };
+}
+function optsOf(list, idKey, nameKey){ return list.map(function(x){ return [x[idKey], x[nameKey]]; }); }
+
+/* ================= food received ================= */
+function openFood(date){
+  date = date || (HOME ? HOME.date : '');
+  if (FDIRTY && FOOD && date !== FOOD.date){
+    if (!confirm('Discard unsaved food changes?')){ $('fdDate').value = FOOD.date; return; }
+    FDIRTY = false;
+  }
+  if (FOOD && FOOD.date === date) renderFood();
+  else { FOOD = null; $('fdDon').innerHTML = '<div class="empty">Loading…</div>'; $('fdPur').innerHTML = ''; $('fdInfo').innerHTML = ''; $('fdDate').value = date; }
+  nav('v-food');
+  bg(api('getFood', date)).then(function(f){
+    if (FDIRTY && FOOD && FOOD.date === f.date){
+      if (String(f.version) !== String(FOOD_ORIG.version)) toast('Someone else just saved this food entry. Your save may ask you to reload.', true);
+      return;
+    }
+    FOOD = f; FOOD_ORIG = clone(f); FDIRTY = false; renderFood();
+    if (HOME && f.date === HOME.date) saveCache();
+  }).catch(function(){});
+}
+function renderFood(){
+  var f = FOOD; if (!f) return;
+  $('fdDate').value = f.date;
+  var d = f.duty;
+  $('fdInfo').innerHTML = '<b>' + esc(f.weekday) + '</b> · Duty: <b>' + esc(d.dutyName || d.rosterName || 'Not Assigned') + '</b>' + (d.coverUid ? ' · Covered by <b>' + esc(d.coverName) + '</b>' : '') +
+    '<div style="margin-top:8px">' + (f.saved ? '<span class="chip">✓ Saved</span>' : '<span class="chip sa">Not Saved Yet' + (f.lines.length ? ' · Usual Quantities Filled In' : '') + '</span>') +
+    (FDIRTY ? ' <span class="chip red">Unsaved Changes</span>' : '') + '</div>';
+  $('fdWhy').textContent = f.why; $('fdWhy').classList.toggle('hide', f.canEdit);
+  $('fdClosed').textContent = f.closed && f.canEdit ? 'Counter is marked closed on this date (' + f.closed.reason + '). As admin you can still enter data.' : '';
+  $('fdClosed').classList.toggle('hide', !(f.closed && f.canEdit));
+  $('fdDone').textContent = f.completed && f.canEdit ? doneMsg(f.completed, f.editLeft) : '';
+  $('fdDone').classList.toggle('hide', !(f.completed && f.canEdit));
+  $('fdAdd').classList.toggle('hide', !f.canEdit);
+  $('fdSetupNote').classList.toggle('hide', !!(f.donors.length || f.suppliers.length || f.lines.length));
+  document.body.classList.toggle('foodbar', CUR === 'v-food' && f.canEdit);
+  var don = '', pur = '', nd = 0, np = 0;
+  var thanked = {};
+  f.lines.forEach(function(l, i){
+    var dis = f.canEdit ? '' : ' disabled', it = itemInfo(l.Item);
+    var money2 = '';
+    if (f.admin && l.Type === 'Purchase'){
+      l.TableRate = tableRate(l.PartyID, l.Item, f.date);
+      var rate = l.Manual ? l.Rate : l.TableRate;
+      money2 = rate == null ? '<br><span class="amt miss" onclick="setRate(' + i + ')">No Rate For This Date – Tap To Set</span>'
+        : '<br><span class="amt" onclick="setRate(' + i + ')">' + money(rate) + '/' + esc(it.unit) + ' × ' + l.Qty + ' = ' + money(Math.round(rate * l.Qty * 100) / 100) + (l.Manual ? ' (Special)' : '') + '</span>';
+    }
+    var h = '<div class="fl' + (l.Qty ? '' : ' zero') + '"><div class="grow"><div class="nm">' + esc(l.PartyName) + '</div><div class="muted">' + itemTag(l.Item) + (it.per > 1 ? '' : ' · ' + esc(it.unit)) + money2 + '</div></div>' +
+      '<div class="step"><button' + dis + ' onclick="fqty(' + i + ',-1)">−</button><input class="qin" type="number" inputmode="numeric" min="0" value="' + l.Qty + '"' + dis + ' onchange="fset(' + i + ',this.value)"><button' + dis + ' onclick="fqty(' + i + ',1)">+</button></div>' +
+      (f.canEdit ? '<button class="x" onclick="fremove(' + i + ')">×</button>' : '') + '</div>';
+    if (l.Type === 'Donation' && f.saved && !FDIRTY && l.Qty > 0 && !thanked[l.PartyID]){
+      thanked[l.PartyID] = 1;
+      var mob = (f.donorMobiles || {})[l.PartyID];
+      h += mob ? '<div style="margin:-2px 0 10px">' + waBtn(mob, foodThanks(f, l.PartyID, l.PartyName), 'Thank ' + l.PartyName.split(' ').slice(0, 2).join(' ') + ' On WhatsApp') + '</div>'
+        : '<div class="muted" style="margin:-2px 0 10px;font-size:12px">Add a mobile for this donor (More → Suppliers & Donors) to send a WhatsApp thank-you.</div>';
+    }
+    if (l.Type === 'Purchase'){ pur += h; np++; } else { don += h; nd++; }
+  });
+  $('fdDCnt').textContent = nd; $('fdPCnt').textContent = np;
+  $('fdDon').innerHTML = don || '<div class="empty">No Donated Food.</div>';
+  $('fdPur').innerHTML = pur || '<div class="empty">No Purchased Food.</div>';
+  var sum = {}; var order = [];
+  f.lines.forEach(function(l){ if (!sum[l.Item]){ sum[l.Item] = 0; order.push(l.Item); } sum[l.Item] += Number(l.Qty) || 0; });
+  $('fdBar').innerHTML = order.length ? order.map(function(k){ var it = itemInfo(k); return '<b>' + sum[k] + '</b> ' + esc(it.unit) + ' ' + esc(k); }).join(' · ') : 'Nothing Entered';
+  // Short today: one box per item (value kept while editing)
+  FOOD.shortIn = FOOD.shortIn || {};
+  var sh = FOOD.shortIn, shOut = '';
+  f.items.forEach(function(it){
+    var v = sh[it.name] !== undefined ? sh[it.name] : ((f.shorts || []).filter(function(s){ return s.Item === it.name; })[0] || {}).Short || '';
+    sh[it.name] = v;
+    shOut += '<div class="fl' + (v ? '' : ' zero') + '"><div class="grow"><div class="nm">' + itemTag(it.name) + '</div><div class="muted">' + esc(it.unit) + ' short</div></div>' +
+      '<div class="step"><input class="qin" type="number" inputmode="numeric" min="0" value="' + (v || '') + '"' + (f.canEdit ? '' : ' disabled') + ' placeholder="0" onchange="fshort(\'' + esc(it.name) + '\',this.value)"></div></div>';
+  });
+  $('fdShort').innerHTML = shOut;
+  updateSaveBtn();
+}
+/* v11: thank-you text built from what the donor gave that day, e.g. "35 packets of biryani and 10 packets of roti" */
+function foodThanks(f, pid, name){
+  var parts = f.lines.filter(function(l){ return l.Type === 'Donation' && l.PartyID === pid && l.Qty > 0; }).map(function(l){
+    var it = itemInfo(l.Item), u = (it.unit === 'pkt' ? 'packet' : it.unit) + (l.Qty > 1 && it.unit === 'pkt' ? 's' : '');
+    return l.Qty + ' ' + u + ' of ' + l.Item.toLowerCase();
+  });
+  var what = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
+  var when = f.date === (HOME && HOME.date) ? 'today' : 'on ' + fmtDate(f.date);
+  return 'Assalamoalaikum ' + name + ', we have received your donation of ' + what + ' ' + when + ' for Roti Bank Park Circus. Your support feeds many. Jazak Allah Khair.';
+}
+function itemTag(name){ var it = itemInfo(name); return esc(name) + (it.per > 1 ? ' <span class="muted">(' + it.per + ' ' + esc(it.piece) + 's per ' + esc(it.unit) + ')</span>' : ''); }
+function fshort(name, v){ if (!editGuard(FOOD)){ renderFood(); return; } var n = Math.floor(Number(v)); FOOD.shortIn[name] = n > 0 ? n : ''; FDIRTY = true; renderFood(); }
+/* Save button: active only when something has changed; greyed and labelled "Saved" otherwise */
+function updateSaveBtn(){
+  var b = $('fSave'); if (!b) return;
+  if (FOOD && FOOD.canEdit === false){ b.disabled = true; b.textContent = 'Locked'; return; }
+  var done = !FDIRTY && !!(FOOD && FOOD.saved);
+  b.disabled = done;
+  b.textContent = done ? 'Saved ✓' : 'Save';
+}
+/* latest rate whose Effective From is on/before the date (same rule as the server) */
+function tableRate(sid, item, date){
+  var best = null;
+  ((FOOD && FOOD.rates) || []).forEach(function(r){
+    if (r.s === sid && r.i === item && r.f <= date && (!best || r.f > best.f || (r.f === best.f && r.c >= best.c))) best = r;
+  });
+  return best ? best.r : null;
+}
+function fqty(i, n){ if (!editGuard(FOOD)) return; var l = FOOD.lines[i]; l.Qty = Math.max(0, (Number(l.Qty) || 0) + n); FDIRTY = true; renderFood(); }
+function fset(i, v){ if (!editGuard(FOOD)){ renderFood(); return; } var n = Math.floor(Number(v)); FOOD.lines[i].Qty = n >= 0 ? n : 0; FDIRTY = true; renderFood(); }
+function fremove(i){ if (!editGuard(FOOD)) return; var l = FOOD.lines[i]; if (!confirm('Remove ' + l.PartyName + ' – ' + l.Item + ' for this day?')) return; FOOD.lines.splice(i, 1); FDIRTY = true; renderFood(); }
+function setRate(i){
+  var l = FOOD.lines[i];
+  var it = itemInfo(l.Item), tr = tableRate(l.PartyID, l.Item, FOOD.date);
+  formModal({ title: 'Rate For ' + l.PartyName + ' – ' + l.Item,
+    note: 'Standard rate for this date: ' + (tr != null ? money(tr) + ' per ' + esc(it.unit) : '<b>not set</b> — add it under More → Rates so it applies every day') + '.<br>Enter a special rate only for this day (e.g. biryani price), or leave blank to use the standard rate.',
+    fields: [{ id: 'rate', label: 'Special Rate (₹ per ' + it.unit + ')', type: 'number', value: l.Manual ? l.Rate : '' }],
+    saveText: 'Apply',
+    onSave: function(v){
+      if (String(v.rate).trim() === ''){ l.Manual = false; l.Rate = tr; }
+      else { var r = Number(v.rate); if (!(r >= 0)){ toast('Enter a valid rate.', true); return false; } l.Manual = true; l.Rate = r; }
+      FDIRTY = true; renderFood(); toast('Remember to tap Save.');
+    } });
+}
+function addFoodLine(){
+  if (!editGuard(FOOD)) return;
+  var f = FOOD;
+  if (!f.donors.length && !f.suppliers.length){ toast('Ask an admin to add donors and suppliers first.', true); return; }
+  var type0 = f.donors.length ? 'Donation' : 'Purchase';
+  var partyOpts = function(t){ return optsOf(t === 'Purchase' ? f.suppliers : f.donors, 'ID', 'Name'); };
+  formModal({ title: 'Add Food Line',
+    fields: [
+      { id: 'type', label: 'Type', type: 'select', value: type0, options: [['Donation', 'Donated (Free)'], ['Purchase', 'Purchased']],
+        onchange: function(){ $('mf_party').innerHTML = partyOpts(this.value).map(function(o){ return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join(''); } },
+      { id: 'party', label: 'From', type: 'select', options: partyOpts(type0) },
+      { id: 'item', label: 'Item', type: 'select', options: f.items.map(function(x){ return [x.name, x.name + ' (' + x.unit + (x.per > 1 ? ', ' + x.per + ' ' + x.piece + 's per ' + x.unit : '') + ')']; }) },
+      { id: 'qty', label: 'Quantity (Packets / Units)', type: 'number', value: '' }
+    ],
+    saveText: 'Add',
+    onSave: function(v){
+      var q = Math.floor(Number(v.qty));
+      if (!v.party){ toast('Choose who it is from.', true); return false; }
+      if (!(q > 0)){ toast('Enter a quantity.', true); return false; }
+      var dup = f.lines.filter(function(l){ return l.Type === v.type && l.PartyID === v.party && l.Item === v.item; })[0];
+      if (dup){ dup.Qty = q; }
+      else {
+        var list = v.type === 'Purchase' ? f.suppliers : f.donors, p = list.filter(function(x){ return x.ID === v.party; })[0];
+        var it = f.items.filter(function(x){ return x.name === v.item; })[0];
+        f.lines.push({ RowID: '', Type: v.type, PartyID: p.ID, PartyName: p.Name, Item: v.item, Unit: it ? it.unit : '', Qty: q, TableRate: tableRate(p.ID, v.item, f.date) });
+      }
+      FDIRTY = true; renderFood(); toast('Added. Remember to tap Save.');
+    } });
+}
+function saveFood(){
+  if (!FOOD || (!FDIRTY && FOOD.saved)) return;   // nothing new to save (usual food not yet saved still saves)
+  if (!confirmDone(FOOD.completed)) return;
+  var date = FOOD.date, lines = FOOD.lines.map(function(l){ return { RowID: l.RowID, Type: l.Type, PartyID: l.PartyID, Item: l.Item, Qty: Number(l.Qty) || 0, Manual: !!l.Manual, Rate: l.Manual ? l.Rate : '' }; });
+  var shorts = Object.keys(FOOD.shortIn || {}).filter(function(k){ return Number(FOOD.shortIn[k]) > 0; }).map(function(k){ return { Item: k, Short: Number(FOOD.shortIn[k]) }; });
+  var b = $('fSave'); if (b){ b.disabled = true; b.textContent = 'Saving…'; }
+  run(api('saveFood', date, FOOD.version, lines, shorts)).then(function(r){
+    FDIRTY = false;
+    toast('Saved ✓ ' + r.summary.map(function(x){ return (x.donated + x.purchased) + ' ' + x.item; }).join(', '));
+    if (r.thanks) showThanks(r.thanks);
+    if (HOME && date === HOME.date){ HOME.food = r.summary; renderHome(); }
+    FOOD.version = r.version; FOOD.saved = true; FOOD_ORIG = clone(FOOD); saveCache();
+    openFood(date); refreshHome();   // reload so new lines get their IDs
+  }).catch(function(e){
+    // Nothing is lost on a failed save: the entries stay on screen.
+    if (e.code === 'CONFLICT'){
+      // Someone else saved this day meanwhile: take the latest version number and keep what was typed.
+      api('getFood', date).then(function(f){
+        if (!FOOD || FOOD.date !== date) return;
+        FOOD.version = f.version; renderFood();
+        toast('Someone else saved this day. Your entries are still here – tap Save again.', true);
+      }).catch(function(){ toast('Could not refresh. Please tap Save again.', true); });
+    }
+    updateSaveBtn();
+  });
+}
+
+/* ================= admin: accounts & payments ================= */
+function openAccounts(month){
+  month = month || (ACC ? ACC.month : thisMonth());
+  $('acMonth').value = month;
+  if (ACC && ACC.month === month) renderAccounts(); else { $('acSup').innerHTML = '<div class="card empty">Loading…</div>'; $('acStats').innerHTML = ''; $('acPay').innerHTML = ''; $('acDon').innerHTML = ''; }
+  nav('v-acc');
+  bg(api('getAccounts', month)).then(function(a){ ACC = a; renderAccounts(); }).catch(function(){});
+}
+function renderAccounts(){
+  var a = ACC, t = a.totals;
+  $('acStats').innerHTML = '<div class="stat"><b>' + money(t.billedMonth) + '</b><span>Billed</span><small>' + esc(fmtMonth(a.month)) + '</small></div>' +
+    '<div class="stat"><b>' + money(t.paidMonth) + '</b><span>Paid</span><small>' + esc(fmtMonth(a.month)) + '</small></div>' +
+    '<div class="stat sa"><b class="' + (t.outstanding > 0 ? 'red' : '') + '">' + money(t.outstanding) + '</b><span>Outstanding</span><small>All Suppliers, Total</small></div>' +
+    '<div class="stat"><b>' + money(t.expensesMonth) + '</b><span>Other Expenses</span><small>' + esc(fmtMonth(a.month)) + '</small></div>';
+  $('acSup').innerHTML = a.suppliers.length ? a.suppliers.map(function(s, i){
+    var q = Object.keys(s.qty).map(function(k){ return esc(qtyTxt(s.qty[k], k)); }).join(' · ');
+    return '<div class="card"><div class="sub" style="margin:0 0 4px"><h3 style="flex:1;margin:0"><i data-x></i>' + esc(s.Name) + '</h3>' +
+      (s.outstanding > 0 ? '<span class="chip red">' + money(s.outstanding) + ' Due</span>' : '<span class="chip">Settled</span>') + '</div>' +
+      '<div class="muted">' + (q ? q + ' · ' + s.days + (s.days === 1 ? ' Day' : ' Days') : 'No Purchases This Month') + '</div>' +
+      '<div class="kv" style="margin-top:6px"><span>Billed This Month</span><b>' + money(s.billedMonth) + '</b></div>' +
+      '<div class="kv"><span>Paid This Month</span><b>' + money(s.paidMonth) + '</b></div>' +
+      '<div class="kv"><span>Total Outstanding</span><b class="' + (s.outstanding > 0 ? 'red' : '') + '">' + money(s.outstanding) + '</b></div>' +
+      (s.missingRates ? '<div class="note">' + s.missingRates + ' entr' + (s.missingRates > 1 ? 'ies have' : 'y has') + ' no rate. Add a rate under Rates, or set a special rate in the Food entry.</div>' : '') +
+      '<button class="btn" onclick="recordPayment(' + i + ')"><i data-x></i>Record Payment</button></div>';
+  }).join('').replace(/<i data-x><\/i>/g, '') : '<div class="card empty">No Suppliers Yet. Add Them Under Suppliers &amp; Donors.</div>';
+  $('acPay').innerHTML = a.payments.length ? a.payments.map(function(p){
+    return '<div class="row"><div class="grow"><div class="nm">' + esc(p.Supplier) + ' · ' + money(p.Amount) + '</div><div class="muted">' + esc(fmtDate(p.Date)) + ' · ' + esc(p.Mode) + (p.Reference ? ' · ' + esc(p.Reference) : '') + '</div></div>' +
+      '<button class="x" onclick="voidEntry(\'Payment\',\'' + esc(p.PayID) + '\')">×</button></div>';
+  }).join('') : '<div class="empty">No Payments This Month.</div>';
+  $('acDon').innerHTML = a.donations.length ? '<div class="sum">' + a.donations.map(function(d){ return '<div class="sumi"><b>' + d.Qty.toLocaleString('en-IN') + '</b>' + esc(d.Item) + ' <span class="muted">· ' + esc(d.Donor) + '</span></div>'; }).join('') + '</div>' : '<div class="empty">No Donations Recorded.</div>';
+}
+function recordPayment(i){
+  var s = ACC.suppliers[i];
+  formModal({ title: 'Record Payment – ' + s.Name,
+    note: 'Total outstanding: <b>' + money(s.outstanding) + '</b>. Part payments are fine; the balance carries forward.',
+    fields: [
+      { id: 'Amount', label: 'Amount Paid (₹)', type: 'number', value: s.outstanding > 0 ? s.outstanding : '' },
+      { id: 'Date', label: 'Payment Date', type: 'date', value: ACC.today },
+      { id: 'Mode', label: 'Mode', type: 'select', value: 'Bank Transfer', options: ACC.modes.map(function(m){ return [m, m]; }) },
+      { id: 'Reference', label: 'Reference / UTR / Cheque No. (Optional)', placeholder: 'e.g. NEFT ref' },
+      { id: 'ForPeriod', label: 'For Month', type: 'month', value: ACC.month },
+      { id: 'Notes', label: 'Notes (Optional)' }
+    ],
+    saveText: 'Save Payment',
+    onSave: function(v){ v.SupplierID = s.ID; return run(api('savePayment', v), 'Payment saved ✓').then(function(){ ACC = null; openAccounts($('acMonth').value); }); } });
+}
+function voidEntry(kind, id){
+  if (!confirm('Cancel this ' + kind.toLowerCase() + '? It stays in the sheet marked as deleted.')) return;
+  run(api('voidEntry', kind, id), 'Cancelled ✓').then(function(){
+    if (kind === 'Payment'){ ACC = null; openAccounts($('acMonth').value); } else { EXP = null; openExpenses($('exMonth').value); }
+  }).catch(function(){});
+}
+
+/* ================= admin: expenses ================= */
+function openExpenses(month){
+  month = month || (EXP ? EXP.month : thisMonth());
+  $('exMonth').value = month;
+  if (EXP && EXP.month === month) renderExpenses(); else $('exList').innerHTML = '<div class="empty">Loading…</div>';
+  nav('v-exp');
+  bg(api('getAccounts', month)).then(function(a){ EXP = a; renderExpenses(); }).catch(function(){});
+}
+function renderExpenses(){
+  $('exTot').textContent = money(EXP.totals.expensesMonth);
+  $('exList').innerHTML = EXP.expenses.length ? EXP.expenses.map(function(e){
+    return '<div class="row"><div class="grow"><div class="nm">' + esc(e.Description) + ' · ' + money(e.Amount) + '</div><div class="muted">' + esc(fmtDate(e.Date)) + ' · ' + esc(e.Category) + (e.PaidBy ? ' · Paid By ' + esc(e.PaidBy) : '') + '</div></div>' +
+      '<button class="x" onclick="voidEntry(\'Expense\',\'' + esc(e.ExpID) + '\')">×</button></div>';
+  }).join('') : '<div class="empty">No Expenses This Month.</div>';
+}
+function addExpense(){
+  var cats = (EXP && EXP.categories) || ['Transport', 'Packaging', 'Utensils', 'Gas / Fuel', 'Maintenance', 'Printing', 'Other'];
+  formModal({ title: 'Add Expense',
+    fields: [
+      { id: 'Date', label: 'Date', type: 'date', value: HOME ? HOME.date : '' },
+      { id: 'Category', label: 'Category', type: 'select', options: cats.map(function(c){ return [c, c]; }) },
+      { id: 'Description', label: 'Description', placeholder: 'e.g. Foil boxes' },
+      { id: 'Amount', label: 'Amount (₹)', type: 'number' },
+      { id: 'PaidBy', label: 'Paid By (Optional)' },
+      { id: 'Notes', label: 'Notes (Optional)' }
+    ],
+    saveText: 'Save Expense',
+    onSave: function(v){ return run(api('saveExpense', v), 'Expense saved ✓').then(function(){ EXP = null; openExpenses($('exMonth').value || thisMonth()); }); } });
+}
+
+/* ================= admin: rates ================= */
+function openRates(){
+  if (RATES) renderRates(); else $('rtList').innerHTML = '<div class="card empty">Loading…</div>';
+  nav('v-rates');
+  bg(api('listRates')).then(function(r){ RATES = r; renderRates(); }).catch(function(){});
+}
+function renderRates(){
+  var g = {}, order = [];
+  RATES.rates.forEach(function(r){ var k = r.Supplier + ' – ' + r.Item; if (!g[k]){ g[k] = []; order.push(k); } g[k].push(r); });
+  var today = RATES.today;
+  $('rtList').innerHTML = order.length ? order.map(function(k){
+    var cur = g[k].filter(function(r){ return r.EffectiveFrom <= today; })[0];
+    return '<div class="card"><h3>' + esc(k) + '</h3>' + g[k].map(function(r){
+      var it = itemInfo(r.Item);
+      return '<div class="row"><div class="grow"><div class="nm">' + money(r.Rate) + ' / ' + esc(it.unit) + '</div><div class="muted">From ' + esc(fmtDate(r.EffectiveFrom)) + '</div></div>' +
+        (r === cur ? '<span class="chip">Current</span>' : (r.EffectiveFrom > today ? '<span class="chip sa">Upcoming</span>' : '<span class="chip gr">Old</span>')) +
+        '<button class="x" onclick="delRate(\'' + esc(r.RateID) + '\')">×</button></div>';
+    }).join('') + '</div>';
+  }).join('') : '<div class="card empty">No Rates Yet. Tap Add.</div>';
+}
+function addRate(){
+  if (!RATES || !RATES.suppliers.length){ toast('Add a supplier first (Suppliers & Donors).', true); return; }
+  formModal({ title: 'Add Rate',
+    fields: [
+      { id: 'SupplierID', label: 'Supplier', type: 'select', options: optsOf(RATES.suppliers.filter(function(s){ return s.Active === 'Yes'; }), 'ID', 'Name') },
+      { id: 'Item', label: 'Item', type: 'select', options: RATES.items.map(function(x){ return [x.name, x.name + ' (rate per ' + x.unit + ')']; }) },
+      { id: 'Rate', label: 'Rate (₹ per packet)', type: 'number' },
+      { id: 'EffectiveFrom', label: 'Effective From', type: 'date', value: RATES.today }
+    ],
+    saveText: 'Save Rate',
+    onSave: function(v){ return run(api('saveRate', v)).then(function(r){ toast('Rate saved ✓' + (r.recalculated ? ' ' + r.recalculated + ' entries re-priced.' : '')); RATES = null; FOOD = null; ACC = null; openRates(); }); } });
+}
+function delRate(id){
+  if (!confirm('Delete this rate? Entries on those dates will be re-priced with the previous rate.')) return;
+  run(api('deleteRate', id)).then(function(r){ toast('Deleted ✓' + (r.recalculated ? ' ' + r.recalculated + ' entries re-priced.' : '')); RATES = null; FOOD = null; ACC = null; openRates(); }).catch(function(){});
+}
+
+/* ================= admin: suppliers & donors ================= */
+function openParties(){
+  if (PARTIES) renderParties(); else { $('ptSup').innerHTML = '<div class="empty">Loading…</div>'; $('ptDon').innerHTML = ''; }
+  nav('v-parties');
+  bg(api('listParties')).then(function(p){ PARTIES = p; renderParties(); }).catch(function(){});
+}
+function renderParties(){
+  var row = function(kind, x, i){ return '<div class="row tap" onclick="editParty(\'' + kind + '\',' + i + ')"><div class="av">' + initials(x.Name) + '</div><div class="grow"><div class="nm">' + esc(x.Name) + '</div><div class="muted">' + esc(x.ID) + (x.Mobile ? ' · ' + telLink(x.Mobile) : '') + '</div></div>' + (x.Active === 'Yes' ? '' : '<span class="chip gr">Inactive</span>') + (x.Mobile ? ' ' + callBtn(x.Mobile) : '') + '</div>'; };
+  $('ptSup').innerHTML = PARTIES.suppliers.map(function(x, i){ return row('Supplier', x, i); }).join('') || '<div class="empty">No Suppliers Yet.</div>';
+  $('ptDon').innerHTML = PARTIES.donors.map(function(x, i){ return row('Donor', x, i); }).join('') || '<div class="empty">No Donors Yet.</div>';
+}
+function editParty(kind, i){
+  var x = i === null ? { ID: '', Name: '', Mobile: '', Active: 'Yes', Notes: '' } : PARTIES[kind === 'Supplier' ? 'suppliers' : 'donors'][i];
+  formModal({ title: (x.ID ? 'Edit ' : 'Add ') + kind,
+    fields: [
+      { id: 'Name', label: 'Name', value: x.Name },
+      { id: 'Mobile', label: 'Mobile (Optional)', value: x.Mobile },
+      { id: 'Active', label: 'Active', type: 'select', value: x.Active, options: [['Yes', 'Yes'], ['No', 'No']] },
+      { id: 'Notes', label: 'Notes (Optional)', value: x.Notes }
+    ],
+    extra: kind === 'Donor' && x.ID ? '<button class="btn alt" style="margin-top:12px;color:#b91c1c" onclick="delDonor(\'' + esc(x.ID) + '\',\'' + esc(x.Name).replace(/'/g, '') + '\')">' + ic('trash') + 'Delete Donor</button>' : '',
+    onSave: function(v){ v.Kind = kind; v.ID = x.ID; return run(api('saveParty', v), 'Saved ✓').then(function(p){ PARTIES = p; renderParties(); FOOD = null; RATES = null; DEFS = null; }); } });
+}
+
+function delDonor(id, name){
+  if (!confirm('Delete donor ' + name + '?\n\nThey are removed from the lists. Past donations stay in the records.')) return;
+  run(api('deleteDonor', id), 'Donor deleted').then(function(){
+    closeModal(); FOOD = null; DEFS = null; REMS = null;
+    if (CUR === 'v-parties') bg(api('listParties')).then(function(p){ PARTIES = p; renderParties(); }).catch(function(){});
+    if (CUR === 'v-rems') openRems();
+  }).catch(function(){});
+}
+
+/* ================= admin: usual daily food ================= */
+function openDefaults(){
+  $('dfList').innerHTML = '<div class="empty">Loading…</div>';
+  nav('v-defaults');
+  bg(api('getFoodSetup')).then(function(d){ DEFS = d; renderDefaults(); }).catch(function(){});
+}
+function renderDefaults(){
+  $('dfList').innerHTML = DEFS.defaults.length ? DEFS.defaults.map(function(l, i){
+    return '<div class="fl"><div class="grow"><div class="nm">' + esc(l.PartyName) + '</div><div class="muted">' + (l.Type === 'Purchase' ? 'Purchased' : 'Donated') + ' · ' + esc(qtyTxt(l.Qty, l.Item)) + '</div></div>' +
+      '<div class="step"><button onclick="dqty(' + i + ',-1)">−</button><input class="qin" type="number" inputmode="numeric" value="' + l.Qty + '" onchange="DEFS.defaults[' + i + '].Qty=Math.max(1,Math.floor(Number(this.value))||1)"><button onclick="dqty(' + i + ',1)">+</button></div>' +
+      '<button class="x" onclick="DEFS.defaults.splice(' + i + ',1);renderDefaults()">×</button></div>';
+  }).join('') : '<div class="empty">No Lines Yet. Tap Add Line.</div>';
+}
+function dqty(i, n){ var l = DEFS.defaults[i]; l.Qty = Math.max(1, l.Qty + n); renderDefaults(); }
+function addDefaultLine(){
+  var P = DEFS.parties, act = function(a){ return a.filter(function(x){ return x.Active === 'Yes'; }); };
+  if (!act(P.donors).length && !act(P.suppliers).length){ toast('Add suppliers and donors first.', true); return; }
+  var t0 = act(P.donors).length ? 'Donation' : 'Purchase';
+  var po = function(t){ return optsOf(act(t === 'Purchase' ? P.suppliers : P.donors), 'ID', 'Name'); };
+  formModal({ title: 'Add Usual Food Line',
+    fields: [
+      { id: 'type', label: 'Type', type: 'select', value: t0, options: [['Donation', 'Donated (Free)'], ['Purchase', 'Purchased']],
+        onchange: function(){ $('mf_party').innerHTML = po(this.value).map(function(o){ return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join(''); } },
+      { id: 'party', label: 'From', type: 'select', options: po(t0) },
+      { id: 'item', label: 'Item', type: 'select', options: DEFS.items.map(function(x){ return [x.name, x.name + ' (' + x.unit + ')']; }) },
+      { id: 'qty', label: 'Usual Quantity', type: 'number' }
+    ],
+    saveText: 'Add',
+    onSave: function(v){
+      var q = Math.floor(Number(v.qty)); if (!(q > 0)){ toast('Enter a quantity.', true); return false; }
+      if (!v.party){ toast('Choose who it is from.', true); return false; }
+      var list = v.type === 'Purchase' ? P.suppliers : P.donors, p = list.filter(function(x){ return x.ID === v.party; })[0];
+      DEFS.defaults.push({ Type: v.type, PartyID: p.ID, PartyName: p.Name, Item: v.item, Qty: q }); renderDefaults();
+    } });
+}
+function saveDefaults(){
+  run(api('saveFoodDefaults', DEFS.defaults), 'Usual daily food saved ✓').then(function(){ FOOD = null; }).catch(function(){});
+}
+
+
+
+/* ================= duty complete & month so far ================= */
+function renderDuty(h){
+  var ds = h.dutyStatus;
+  $('hmChk').classList.toggle('hide', !(ds && ds.show));
+  $('hmDoneLine').classList.toggle('hide', !(ds && ds.completed));
+  if (!ds) return;
+  if (ds.completed) $('hmDoneLine').innerHTML = '<span class="chip">✓ Duty Completed</span> by <b>' + esc(ds.completed.name) + '</b> at ' + esc(fmtTime(ds.completed.at));
+  if (!ds.show) return;
+  var row = function(okk, txt, hint){ return '<div class="chk' + (okk ? ' ok' : '') + '"><span class="dot">' + (okk ? '✓' : '') + '</span>' + txt + '<span class="muted">' + hint + '</span></div>'; };
+  $('hmChkList').innerHTML = row(ds.regSaved, 'Register Saved', ds.regSaved ? '' : '<a href="#" onclick="goTab(\'reg\');return false">Open</a>') +
+    row(ds.foodSaved, 'Food Received Saved', ds.foodSaved ? '' : '<a href="#" onclick="goTab(\'food\');return false">Open</a>') +
+    (ds.completed ? '<div class="donecard">' + ic('check') + 'Completed by ' + esc(ds.completed.name) + ' at ' + esc(fmtTime(ds.completed.at)) + '</div>' : '');
+  $('hmDoneHint').textContent = ds.completed ? (ds.onDuty && !(ME && ME.Role === 'Admin') ? 'Duty completed ✓ You can still correct today\'s entries until midnight.' : 'Duty completed ✓') : 'Duty is completed automatically once both are saved.';
+}
+/* ---------- v10: alerts on Home (pending duty days, donor reminders) ---------- */
+function waLink(m, text){ return 'https://wa.me/91' + encodeURIComponent(m || '') + '?text=' + encodeURIComponent(text || ''); }
+function waBtn(m, text, label){ return m ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waLink(m, text)) + '" onclick="event.stopPropagation()">' + ic('wa') + esc(label || 'WhatsApp') + '</a>' : ''; }
+function formCall(m){ return m ? '<div style="display:flex;gap:8px;margin-top:8px"><a class="btn alt sm" href="tel:+91' + esc(m) + '">' + ic('phone') + 'Call</a>' + waBtn(m, '', 'WhatsApp') + '</div>' : ''; }
+function waIcon(m){ return m ? '<a class="vcall" style="background:#dcf8e6;color:#128c4b" target="_blank" rel="noopener" aria-label="WhatsApp" href="' + esc(waLink(m, '')) + '" onclick="event.stopPropagation()">' + ic('wa') + '</a>' : ''; }
+function telLink(m){ return m ? '<a class="tel" href="tel:+91' + esc(m) + '" onclick="event.stopPropagation()">' + esc(m) + '</a>' : ''; }
+function renderAlerts(h){
+  var out = '';
+  (h.pendingDays || []).forEach(function(p){
+    out += '<div class="alert">' + ic('bell') + '<div class="grow"><b>' + esc(fmtDate(p.date)) + ':</b> duty not completed by <b>' + esc(p.name) + '</b>. Please remind them to save and complete.</div>' +
+      waBtn(p.mobile, 'Assalamoalaikum ' + p.name + ', Roti Bank duty for ' + fmtDate(p.date) + ' is not completed in the app. Please save the register/food and tap Complete Duty. Jazak Allah Khair.', 'Remind') + '</div>';
+  });
+  var R = h.reminders || { mine: [], late: [] };
+  R.late.forEach(function(r){
+    out += '<div class="alert amber">' + ic('bell') + '<div class="grow"><b>' + esc(r.CreatedBy) + '</b> has ' + (r.count > 1 ? r.count + ' pending donor reminders' : 'a pending donor reminder') + '. Please remind them.</div>' +
+      waBtn(r.creatorMobile, 'Assalamoalaikum ' + r.CreatedBy + ', you have a pending donor reminder in the Roti Bank app. Please open the app, send it and tap Done. Jazak Allah Khair.', 'Remind') + '</div>';
+  });
+  if (R.mine.length) out += '<div class="alert amber" style="cursor:pointer" onclick="showRemPopup()">' + ic('bell') + '<div class="grow"><b>' + R.mine.length + ' donor reminder' + (R.mine.length > 1 ? 's' : '') + ' due.</b> Tap to send.</div></div>';
+  $('hmAlerts').innerHTML = out;
+  if (R.mine.length && !REM_SHOWN){ REM_SHOWN = true; setTimeout(showRemPopup, 600); }
+}
+var REM_SHOWN = false;
+function showRemPopup(){
+  var list = (HOME && HOME.reminders && HOME.reminders.mine) || [];
+  if (!list.length) return;
+  $('modalBox').innerHTML = '<h2>Donor Reminder' + (list.length > 1 ? 's' : '') + ' Due</h2>' + list.map(function(r){
+    return '<div class="card" style="margin:8px 0;padding:12px"><div class="nm">' + esc(r.DonorName) + ' · ' + telLink(r.Mobile) + '</div>' +
+      '<div class="muted" style="margin:6px 0 10px;white-space:pre-wrap">' + esc(r.Message) + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' + waBtn(r.Mobile, r.Message, 'Send On WhatsApp') +
+      '<button class="btn sm" onclick="remAct(\'' + esc(r.RemID) + '\',\'done\')">Done</button>' +
+      '<button class="btn alt sm" onclick="remAct(\'' + esc(r.RemID) + '\',\'snooze\')">Tomorrow</button></div></div>';
+  }).join('') + '<div class="muted">After sending on WhatsApp, come back and tap <b>Done</b>.</div><button class="btn alt" onclick="closeModal()">Close</button>';
+  $('modal').style.display = 'flex';
+}
+function remAct(id, a){
+  run(api('reminderAction', id, a)).then(function(r){
+    toast(a === 'done' ? (r.NextDate ? 'Done ✓ Next: ' + fmtDate(r.NextDate) : 'Done ✓') : (a === 'snooze' ? 'Will remind you tomorrow' : 'Deleted'));
+    if (HOME && HOME.reminders) HOME.reminders.mine = HOME.reminders.mine.filter(function(x){ return x.RemID !== id; });
+    closeModal(); refreshHome(); if (CUR === 'v-rems') openRems();
+  }).catch(function(){});
+}
+/* ---------- v10: in-app alarm 45 min after distribution if not saved / not completed ---------- */
+var ALARM_LAST = 0;
+function checkAlarm(){
+  var h = HOME; if (!h || !h.dutyStatus || h.closed) return;
+  var ds = h.dutyStatus;
+  if (!ds.onDuty || ds.completed || !ds.alarmAt) return;
+  var now = new Date(), hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  if (hm < ds.alarmAt) return;
+  var notSaved = !ds.regSaved || !ds.foodSaved || DIRTY || FDIRTY;
+  if (Date.now() - ALARM_LAST < 5 * 60000) return;      // repeat every 5 minutes
+  ALARM_LAST = Date.now();
+  ringAlarm(notSaved ? 'Register / Food not saved!' : 'Duty not completed!', notSaved ? 'Please save the register and food, then tap Complete Today\'s Duty.' : 'Please tap Complete Today\'s Duty on the Home screen.');
+}
+function ringAlarm(title, msg){
+  try {
+    var A = window.AudioContext || window.webkitAudioContext, ctx = new A();
+    [0, 0.45, 0.9, 1.35].forEach(function(t){ var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.4, ctx.currentTime + t); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.3); });
+  } catch(e){}
+  try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch(e){}
+  $('modalBox').innerHTML = '<div style="text-align:center"><div style="font-size:42px">⏰</div><h2 style="color:#b91c1c">' + esc(title) + '</h2><div class="muted" style="font-size:15px;margin:8px 0 14px">' + esc(msg) + '</div>' +
+    '<button class="btn" onclick="closeModal();goTab(\'home\')">OK</button></div>';
+  $('modal').style.display = 'flex';
+}
+setInterval(function(){ try { checkAlarm(); } catch(e){} }, 60000);
+function renderMonth(h){
+  var m = h.month; $('hmMonth').classList.toggle('hide', !m); if (!m) return;
+  $('hmMonthName').textContent = fmtMonth(m.month);
+  $('mmServed').textContent = m.served.toLocaleString('en-IN'); $('mmPk').textContent = m.packets.toLocaleString('en-IN');
+  $('mmDays').textContent = m.days; $('mmAvg').textContent = m.avg;
+  var f = (m.food || []).map(function(x){ return '<div class="frow"><b>' + esc(x.item) + '</b> ' + esc(qtyTxt(x.donated + x.purchased, x.item)).replace(esc(x.item) + ' ', '') + '<span class="muted">· ' + x.donated + ' free · ' + x.purchased + ' purchased</span></div>'; }).join('');
+  $('mmFood').innerHTML = f + '<div class="frow"><span class="muted">Duties Completed: <b>' + m.completed + '</b> · Flying (Walk-Ins) Served: <b>' + m.walkins + '</b></span></div>' +
+    (m.billed != null ? '<div class="frow"><span class="muted">Food Billed So Far:</span> <b>' + money(m.billed) + '</b></div>' : '');
+}
+function refreshHome(){ bg(api('getHome')).then(function(h){ HOME = h; ME = h.user; renderHome(); saveCache(); }).catch(function(){}); }
+function completeDuty(){
+  run(api('completeDuty')).then(function(r){
+    showThanks(r); refreshHome();
+  }).catch(function(){});
+}
+function showThanks(r){
+  $('modalBox').innerHTML = '<div class="thx"><div class="heart">' + ic('heart') + '</div>' +
+    '<div class="ar" lang="ar" dir="rtl">جزاك الله خيرًا</div><h2>Jazak Allah Khair!</h2>' +
+    '<div class="muted" style="font-size:15px;margin-bottom:14px">' + esc(r.name) + ', thank you for your service today.</div>' +
+    '<div class="muted">You Served</div><div class="big">' + r.served + '</div><div class="muted" style="margin-bottom:6px">People</div>' +
+    '<div class="sum" style="justify-content:center;margin:10px 0"><div class="sumi"><b>' + r.packets + '</b>Packets</div><div class="sumi"><b>' + r.regulars + '</b>Regulars</div><div class="sumi"><b>' + r.walkins + '</b>Flying</div></div>' +
+    '<button class="btn" onclick="closeModal()">Close</button></div>';
+  $('modal').style.display = 'flex';
+  try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
+}
+
+/* ================= reports ================= */
+var RPT = null;
+function ymd(dt){ return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0'); }
+function rpPeriod(p){
+  var t = (RPT && RPT.today) || (HOME && HOME.date), y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7));
+  document.querySelectorAll('#rpChips button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p') === p); });
+  if (p === 'this'){ $('rpFrom').value = t.slice(0, 8) + '01'; $('rpTo').value = ymd(new Date(Date.UTC(y, m, 0))); }
+  if (p === 'last'){ $('rpFrom').value = ymd(new Date(Date.UTC(y, m - 2, 1))); $('rpTo').value = ymd(new Date(Date.UTC(y, m - 1, 0))); }
+}
+function openReports(){
+  nav('v-reports'); $('rpOut').classList.add('hide'); $('rpView').classList.add('hide');
+  var fill = function(){ $('rpType').innerHTML = RPT.reports.map(function(r){ return '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>'; }).join(''); if (!$('rpFrom').value) rpPeriod('this'); };
+  if (RPT) fill();
+  bg(api('listReports')).then(function(r){ var keep = $('rpType').value; RPT = r; fill(); if (keep) $('rpType').value = keep; }).catch(function(){});
+}
+function viewReport(){
+  var f = $('rpFrom').value, t = $('rpTo').value;
+  if (!f || !t){ toast('Choose the period.', true); return; }
+  $('rpView').classList.add('hide');
+  run(api('viewReport', $('rpType').value, f, t)).then(function(r){
+    var cell = function(v){ return typeof v === 'number' ? v.toLocaleString('en-IN') : esc(v == null ? '' : v); };
+    var h = '<div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+      '<button class="btn sm" onclick="printReport()">' + ic('doc') + 'Print / Save PDF</button>' +
+      '<button class="btn alt sm" onclick="makeReport(\'xlsx\')">' + ic('down') + 'Excel</button>' +
+      '<button class="btn alt sm" onclick="makeReport(\'pdf\')">' + ic('down') + 'PDF</button></div>' +
+      '<div class="muted">Roti Bank Park Circus · Living Humanity</div>';
+    r.reports.forEach(function(rep){
+      h += '<h3 style="margin-top:10px">' + esc(rep.title) + '</h3><div class="muted">Period: ' + esc(r.period) + '</div>';
+      rep.blocks.forEach(function(b){
+        if (b.heading) h += '<div style="font-weight:700;color:#d4892a;margin-top:10px">' + esc(b.heading) + '</div>';
+        h += '<div class="rtbl"><table><thead><tr>' + b.headers.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          (b.rows.length ? b.rows.map(function(row){ return '<tr>' + row.map(function(v){ return '<td>' + cell(v) + '</td>'; }).join('') + '</tr>'; }).join('') : '<tr><td colspan="' + b.headers.length + '" class="muted">(no entries)</td></tr>') +
+          (b.total ? '<tr class="tot">' + b.total.map(function(v){ return '<td>' + cell(v) + '</td>'; }).join('') + '</tr>' : '') + '</tbody></table></div>';
+      });
+    });
+    $('rpView').innerHTML = h; $('rpView').classList.remove('hide');
+    setTimeout(function(){ $('rpView').scrollIntoView({ behavior: 'smooth' }); }, 50);
+  }).catch(function(){});
+}
+/* ================= v11: money received (admin) ================= */
+var MONEY = null;
+function moneyThanks(x){ return 'Assalamoalaikum ' + x.DonorName + ', we have received your contribution of ₹' + Number(x.Amount).toLocaleString('en-IN') + ' to Roti Bank Park Circus. Your support feeds many. Jazak Allah Khair.'; }
+function openMoney(m){
+  nav('v-money');
+  if (MONEY && (!m || MONEY.month === m)) renderMoney();
+  bg(api('listMoney', m || (MONEY && MONEY.month) || '')).then(function(r){ MONEY = r; renderMoney(); }).catch(function(){});
+}
+function renderMoney(){
+  var r = MONEY; $('mnMonth').value = r.month; $('mnTotal').textContent = money(r.total) + ' (' + r.rows.length + ' receipt' + (r.rows.length === 1 ? '' : 's') + ')';
+  $('mnList').innerHTML = r.rows.length ? r.rows.map(function(x, i){
+    return '<div class="row tap" style="flex-wrap:wrap" onclick="moneyForm(' + i + ')"><div class="grow"><div class="nm">' + esc(x.DonorName) + ' · ' + money(x.Amount) + '</div>' +
+      '<div class="muted">' + esc(fmtDate(x.Date)) + ' · ' + esc(x.Mode) + (x.Mobile ? ' · ' + telLink(x.Mobile) : '') + (x.Note ? ' · ' + esc(x.Note) : '') + '</div></div>' +
+      (x.Mobile ? waBtn(x.Mobile, moneyThanks(x), 'Thank') : '<span class="muted" style="font-size:12px">No mobile</span>') + '</div>';
+  }).join('') : '<div class="empty">No receipts this month.</div>';
+}
+function moneyForm(i){
+  var r = MONEY, x = i === null ? null : r.rows[i];
+  var d = x || { Date: r.today, DonorName: '', Mobile: '', Amount: '', Mode: 'UPI', Note: '' };
+  var dl = (r.donors || []);
+  $('modalBox').innerHTML = '<h2>' + (x ? 'Edit' : 'New') + ' Money Receipt</h2>' +
+    (!x && dl.length ? '<label>Pick From Donors (Optional)</label><select onchange="var o=MONEY.donors[this.value];if(o){$(\'mnName\').value=o.Name;$(\'mnMob\').value=o.Mobile;}"><option value="">— Type below —</option>' + dl.map(function(o, j){ return '<option value="' + j + '">' + esc(o.Name) + '</option>'; }).join('') + '</select>' : '') +
+    '<label>Date</label><input type="date" id="mnDate" value="' + esc(d.Date) + '">' +
+    '<label>Donor Name *</label><input id="mnName" value="' + esc(d.DonorName) + '">' +
+    '<label>Mobile (For WhatsApp Thanks)</label><input id="mnMob" type="tel" inputmode="numeric" maxlength="13" value="' + esc(d.Mobile) + '">' +
+    '<label>Amount (₹) *</label><input id="mnAmt" type="number" inputmode="decimal" value="' + esc(d.Amount) + '">' +
+    '<label>Mode</label><select id="mnMode">' + r.modes.map(function(m){ return '<option' + (m === d.Mode ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
+    '<label>Note</label><input id="mnNote" value="' + esc(d.Note) + '">' +
+    '<div class="two" style="margin-top:16px"><button class="btn alt" onclick="closeModal()">Cancel</button><button class="btn" onclick="moneySave(' + (x ? '\'' + esc(x.MDID) + '\'' : 'null') + ')">Save</button></div>' +
+    (x ? '<button class="btn alt" style="margin-top:8px;color:#b91c1c" onclick="moneyDel(\'' + esc(x.MDID) + '\')">Delete</button>' : '');
+  $('modal').style.display = 'flex';
+}
+function moneySave(id){
+  var o = { MDID: id || '', Date: $('mnDate').value, DonorName: $('mnName').value, Mobile: $('mnMob').value, Amount: $('mnAmt').value, Mode: $('mnMode').value, Note: $('mnNote').value };
+  run(api('saveMoney', o)).then(function(){
+    closeModal();
+    var x = { DonorName: o.DonorName.trim(), Amount: Number(o.Amount) }, m = o.Mobile.replace(/\D/g, '').slice(-10);
+    if (!id && m.length === 10){
+      $('modalBox').innerHTML = '<h2>Saved ✓</h2><div class="muted" style="margin-bottom:12px">Send a thank-you to ' + esc(x.DonorName) + '?</div>' +
+        '<div style="display:flex;gap:8px">' + waBtn(m, moneyThanks(x), 'Thank On WhatsApp') + '<button class="btn alt sm" onclick="closeModal()">Later</button></div>';
+      $('modal').style.display = 'flex';
+    } else toast('Saved ✓');
+    openMoney(o.Date.slice(0, 7));
+  }).catch(function(){});
+}
+function moneyDel(id){
+  if (!confirm('Delete this receipt?')) return;
+  run(api('deleteMoney', id), 'Deleted').then(function(){ closeModal(); openMoney(MONEY.month); }).catch(function(){});
+}
+
+/* ================= v10: donor reminders ================= */
+var REMS = null;
+var FREQ_TXT = { Weekly: 'Every week', Monthly: 'Every month', Every: 'Every N days', Once: 'Once' };
+function openRems(){
+  if (!REMS){ try { REMS = JSON.parse(load('rb_donv') || 'null'); } catch(e){} }   // open instantly from the last copy
+  nav('v-rems'); if (REMS) renderRems(); else $('remList').innerHTML = '<div class="empty">Loading…</div>';
+  bg(api('listReminders')).then(function(r){ REMS = r; try { store('rb_donv', JSON.stringify(r)); } catch(e){} if (CUR === 'v-rems') renderRems(); }).catch(function(){});
+}
+function remLine(x){
+  var i = REMS.reminders.indexOf(x), can = x.CreatedByID === REMS.me || REMS.admin;
+  return '<div class="rem' + (can ? ' tap' : '') + '"' + (can ? ' onclick="event.stopPropagation();remForm(' + i + ')"' : '') + '>' + ic('bell') +
+    '<div class="grow"><b>' + esc(x.Freq === 'Every' ? 'Every ' + x.EveryDays + ' days' : FREQ_TXT[x.Freq]) + '</b> · Next ' + esc(fmtDate(x.NextDate)) + ' ' +
+    (x.late ? '<span class="chip red">Overdue</span>' : (x.due ? '<span class="chip sa">Due</span>' : '')) +
+    '<div class="muted" style="font-size:12px">Set by ' + esc(x.CreatedBy) + (x.LastDoneOn ? ' · Last sent ' + esc(fmtDate(String(x.LastDoneOn).slice(0, 10))) : '') + '</div></div>' +
+    (x.due ? '<div style="display:flex;gap:6px">' + waBtn(x.Mobile, x.Message, 'Send') + '<button class="btn sm" onclick="event.stopPropagation();remAct(\'' + esc(x.RemID) + '\',\'done\')">Done</button></div>' : '') +
+    (can ? '<button class="vcall" style="border:0;background:#fde8e8;color:#b91c1c;width:34px;height:34px" aria-label="Delete reminder" onclick="event.stopPropagation();if(confirm(\'Delete this reminder for ' + esc(x.DonorName).replace(/'/g, '') + '?\'))remAct(\'' + esc(x.RemID) + '\',\'delete\')">' + ic('trash') + '</button>' : '') + '</div>';
+}
+function renderRems(){
+  var r = REMS, list = r.reminders || [], used = {}, q = ($('remQ') && $('remQ').value || '').toLowerCase(), h = '';
+  (r.donors || []).forEach(function(d, j){
+    var mine = list.filter(function(x){ return d.Mobile && x.Mobile === d.Mobile; });
+    mine.forEach(function(x){ used[x.RemID] = 1; });
+    if (q && (d.Name + ' ' + d.Mobile).toLowerCase().indexOf(q) < 0) return;
+    h += '<div class="row" style="flex-wrap:wrap"><div class="av">' + initials(d.Name) + '</div><div class="grow"><div class="nm">' + esc(d.Name) + '</div><div class="muted">' + (d.Mobile ? telLink(d.Mobile) : 'No mobile saved') + '</div></div>' +
+      (d.Mobile ? callBtn(d.Mobile) + ' ' + waIcon(d.Mobile) + ' <button class="vcall" style="border:0;background:#fff4dd;color:#8a5410" aria-label="Set reminder" onclick="remForm(null,' + j + ')">' + ic('bell') + '</button>' : '') +
+      (mine.length ? '<div style="flex-basis:100%">' + mine.map(remLine).join('') + '</div>' : '') + '</div>';
+  });
+  var other = list.filter(function(x){ return !used[x.RemID] && (!q || (x.DonorName + ' ' + x.Mobile).toLowerCase().indexOf(q) >= 0); });
+  if (other.length) h += '<h3 style="margin-top:14px">Other Contributors</h3>' + other.map(function(x){
+    return '<div class="row" style="flex-wrap:wrap"><div class="av">' + initials(x.DonorName) + '</div><div class="grow"><div class="nm">' + esc(x.DonorName) + '</div><div class="muted">' + telLink(x.Mobile) + '</div></div>' + callBtn(x.Mobile) + ' ' + waIcon(x.Mobile) +
+      '<div style="flex-basis:100%">' + remLine(x) + '</div></div>';
+  }).join('');
+  $('remList').innerHTML = h || '<div class="empty">No donors yet.' + (r.admin ? ' Add them under More → Suppliers & Donors.' : '') + '</div>';
+}
+function remForm(i, dj){
+  var x = i === null ? null : REMS.reminders[i], t = REMS.today, pre = dj == null ? null : REMS.donors[dj];
+  var def = x || { DonorName: pre ? pre.Name : '', Mobile: pre ? pre.Mobile : '', Freq: 'Monthly', EveryDays: 15, NextDate: t,
+    Message: 'Assalamoalaikum. A gentle reminder for your contribution to Roti Bank Park Circus this month. Your support feeds many. Jazak Allah Khair.' };
+  var dl = REM_DL = (REMS.donors || []).filter(function(d){ return d.Mobile; });
+  $('modalBox').innerHTML = '<h2>' + (x ? 'Edit' : 'New') + ' Donor Reminder</h2>' +
+    (dl.length && !x && !pre ? '<label>Pick From Donors (Optional)</label><select id="rmPick" onchange="remPick(this.value)"><option value="">— Type below —</option>' + dl.map(function(d, j){ return '<option value="' + j + '">' + esc(d.Name) + ' · ' + esc(d.Mobile) + '</option>'; }).join('') + '</select>' : '') +
+    '<label>Donor Name *</label><input id="rmName" value="' + esc(def.DonorName) + '">' +
+    '<label>Donor Mobile (WhatsApp) *</label><input id="rmMob" type="tel" inputmode="numeric" maxlength="13" value="' + esc(def.Mobile) + '">' +
+    '<label>Repeat</label><select id="rmFreq" onchange="$(\'rmEveryBox\').classList.toggle(\'hide\', this.value !== \'Every\')">' + ['Weekly', 'Monthly', 'Every', 'Once'].map(function(f){ return '<option value="' + f + '"' + (f === def.Freq ? ' selected' : '') + '>' + FREQ_TXT[f] + '</option>'; }).join('') + '</select>' +
+    '<div id="rmEveryBox" class="' + (def.Freq === 'Every' ? '' : 'hide') + '"><label>Repeat Every (Days)</label><input id="rmEvery" type="number" inputmode="numeric" value="' + esc(def.EveryDays || 15) + '"></div>' +
+    '<label>' + (x ? 'Next Date' : 'First Reminder Date') + '</label><input id="rmDate" type="date" value="' + esc(def.NextDate || t) + '">' +
+    '<label>Message</label><textarea id="rmMsg" rows="5" style="font-family:inherit">' + esc(def.Message) + '</textarea>' +
+    '<div class="two" style="margin-top:16px"><button class="btn alt" onclick="closeModal()">Cancel</button><button class="btn" onclick="remSave(' + (x ? '\'' + esc(x.RemID) + '\'' : 'null') + ')">Save</button></div>' +
+    (x ? '<button class="btn alt" style="margin-top:8px;color:#b91c1c" onclick="if(confirm(\'Delete this reminder?\'))remAct(\'' + esc(x.RemID) + '\',\'delete\')">Delete</button>' : '');
+  $('modal').style.display = 'flex';
+}
+var REM_DL = [];
+function remPick(j){ var d = REM_DL[Number(j)]; if (!d) return; $('rmName').value = d.Name; $('rmMob').value = d.Mobile; }
+function remSave(id){
+  var o = { RemID: id || '', DonorName: $('rmName').value, Mobile: $('rmMob').value, Freq: $('rmFreq').value, EveryDays: $('rmEvery') ? $('rmEvery').value : '', NextDate: $('rmDate').value, Message: $('rmMsg').value };
+  run(api('saveReminder', o), 'Reminder saved ✓').then(function(){ closeModal(); openRems(); refreshHome(); }).catch(function(){});
+}
+function makeReport(fmt){
+  var f = $('rpFrom').value, t = $('rpTo').value;
+  if (!f || !t){ toast('Choose the period.', true); return; }
+  $('rpOut').classList.add('hide');
+  run(api('generateReport', $('rpType').value, f, t, fmt)).then(function(r){
+    $('rpOut').innerHTML = '<h3>' + ic('check') + 'Report Ready</h3><div class="muted" style="word-break:break-word">' + esc(r.name) + '</div>' +
+      '<div class="two" style="margin-top:12px"><a class="btn" target="_blank" rel="noopener" href="' + esc(r.download) + '">' + ic('down') + 'Download</a>' +
+      '<a class="btn alt" target="_blank" rel="noopener" href="' + esc(r.view) + '">Open / Share</a></div>';
+    $('rpOut').classList.remove('hide');
+  }).catch(function(){});
+}
+
+/* ================= photos for volunteers ================= */
+function readImage(inp, cb){
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){ var img = new Image(); img.onload = function(){ cb({ full: resize(img, 900, 0.75), thumb: resize(img, 96, 0.6) }); }; img.src = rd.result; };
+  rd.readAsDataURL(f); inp.value = '';
+}
+function renderProfile(){
+  if (!ME) return;
+  $('mAv').innerHTML = ME.Thumb ? '<img src="' + esc(ME.Thumb) + '" alt="">' : initials(ME.Name);
+  $('mName').textContent = ME.Name; $('mRole').textContent = ME.Role + ' · ' + ME.Mobile;
+}
+function pickMyPhoto(inp){
+  readImage(inp, function(p){
+    run(api('uploadUserPhoto', '', p.full, p.thumb), 'Photo saved ✓').then(function(r){
+      ME.Thumb = r.Thumb; if (HOME) HOME.user.Thumb = r.Thumb; ROSTER = null; renderProfile(); saveCache(); boot();
+    }).catch(function(){});
+  });
+}
+function pickUserPhoto(inp){
+  if (!CUR_USER) return;
+  readImage(inp, function(p){
+    $('ufPhoto').innerHTML = '<img src="' + p.full + '">';
+    run(api('uploadUserPhoto', CUR_USER.UserID, p.full, p.thumb), 'Photo saved ✓').then(function(r){
+      CUR_USER.Thumb = r.Thumb; if (ME && CUR_USER.UserID === ME.UserID){ ME.Thumb = r.Thumb; } ROSTER = null; boot();
+    }).catch(function(){});
+  });
+}
+
+/* ================= counter closed days ================= */
+var CLOS = null;
+function openClosures(){
+  $('clAdd').classList.toggle('hide', !(ME && ME.Role === 'Admin'));
+  if (CLOS) renderClosures(); else { $('clUp').innerHTML = '<div class="empty">Loading…</div>'; $('clPast').innerHTML = ''; }
+  nav('v-closed');
+  bg(api('listClosures')).then(function(c){ CLOS = c; renderClosures(); }).catch(function(){});
+}
+function renderClosures(){
+  var admin = ME && ME.Role === 'Admin';
+  var row = function(c, canX){
+    var one = c.FromDate === c.ToDate, today = CLOS.today >= c.FromDate && CLOS.today <= c.ToDate;
+    return '<div class="row"><div class="grow"><div class="nm">' + esc(c.Reason) + '</div><div class="muted">' + esc(fmtDate(c.FromDate)) + (one ? '' : ' – ' + esc(fmtDate(c.ToDate))) + '</div></div>' +
+      (today ? '<span class="chip red">Today</span>' : '') + (admin && canX ? '<button class="x" onclick="delClosure(\'' + esc(c.ClosureID) + '\')">×</button>' : '') + '</div>';
+  };
+  $('clUp').innerHTML = CLOS.upcoming.map(function(c){ return row(c, true); }).join('') || '<div class="empty">No Closed Days Planned.</div>';
+  $('clPast').innerHTML = CLOS.past.map(function(c){ return row(c, false); }).join('') || '<div class="empty">None.</div>';
+}
+function addClosure(){
+  var t = HOME ? HOME.date : '';
+  formModal({ title: 'Mark Counter Closed',
+    note: 'For a single day, keep From and To the same.',
+    fields: [
+      { id: 'FromDate', label: 'From', type: 'date', value: t },
+      { id: 'ToDate', label: 'To', type: 'date', value: t },
+      { id: 'Reason', label: 'Reason', placeholder: 'e.g. Durga Puja, Repair Work' }
+    ],
+    saveText: 'Save',
+    onSave: function(v){ return run(api('saveClosure', v), 'Saved ✓').then(function(){ CLOS = null; REG = null; FOOD = null; openClosures(); boot(); }); } });
+}
+function delClosure(id){
+  if (!confirm('Remove this closed period? The counter will be treated as open on those days.')) return;
+  run(api('cancelClosure', id), 'Removed ✓').then(function(){ CLOS = null; REG = null; FOOD = null; openClosures(); boot(); }).catch(function(){});
+}
+
+/* ================= delete beneficiary ================= */
+function deleteBen(){
+  if (!confirm('Permanently delete ' + CUR_BEN.Name + '? This cannot be undone.')) return;
+  run(api('deleteBeneficiary', CUR_BEN.BenID), 'Deleted ✓').then(function(){
+    BENS = BENS.filter(function(b){ return b.BenID !== CUR_BEN.BenID; }); REG = null; openBens();
+  }).catch(function(){});
+}
+
+/* ================= v14: refresh button & auto-refresh ================= */
+function todayIST(){ return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); }
+var REOPEN = {
+  'v-home': function(){ openHome(); }, 'v-reg': function(){ openRegister(REG ? REG.date : ''); },
+  'v-food': function(){ openFood(FOOD ? FOOD.date : ''); }, 'v-bens': function(){ openBens(); },
+  'v-rems': function(){ REMS = null; openRems(); }, 'v-money': function(){ openMoney(MONEY ? MONEY.month : ''); },
+  'v-roster': function(){ openRoster(); }, 'v-users': function(){ openUsers(); }, 'v-closed': function(){ CLOS = null; openClosures(); },
+  'v-acc': function(){ openAccounts($('acMonth').value); }, 'v-exp': function(){ openExpenses($('exMonth').value); },
+  'v-rates': function(){ openRates(); }, 'v-parties': function(){ openParties(); }
+};
+function refreshAll(quiet){
+  if (!TOKEN) return;
+  if ((DIRTY || FDIRTY) && !quiet){
+    if (!confirm('You have unsaved changes. Refresh and lose them?')) return;
+  }
+  if (DIRTY || FDIRTY){ if (quiet) return; DIRTY = false; FDIRTY = false; }
+  var newDay = HOME && HOME.date !== todayIST();
+  if (newDay){ REG = null; REG_ORIG = null; FOOD = null; FOOD_ORIG = null; ALERTED = {}; REM_SHOWN = false; }
+  var b = $('hRefresh'); b.classList.add('spin');
+  bg(api('getBootstrap')).then(function(x){
+    b.classList.remove('spin');
+    HOME = x.home; ME = x.home.user; INFO = x.info; BENS = x.bens; ROSTER = x.roster;
+    REG = x.reg; REG_ORIG = clone(x.reg); if (x.food){ FOOD = x.food; FOOD_ORIG = clone(x.food); }
+    applyInfo(); saveCache(); tick();
+    if (newDay && (CUR === 'v-reg' || CUR === 'v-food')) openHome();
+    else if (REOPEN[CUR]) REOPEN[CUR](); else renderHome();
+    if (!quiet) toast('Refreshed ✓');
+  }).catch(function(){ b.classList.remove('spin'); });
+}
+/* app or tab comes back: refresh if the day changed or it was away for over 5 minutes */
+var HIDDEN_AT = 0;
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden){ HIDDEN_AT = Date.now(); return; }
+  if (!TOKEN) return;
+  var away = HIDDEN_AT && Date.now() - HIDDEN_AT > 5 * 60000, newDay = HOME && HOME.date !== todayIST();
+  HIDDEN_AT = 0;
+  if (newDay || away) refreshAll(true);
+});
+/* show the refresh button only when logged in */
+setInterval(function(){ $('hRefresh').classList.toggle('hide', !TOKEN); }, 1000);
+
+/* ================= v14: install as an app (GitHub Pages only) ================= */
+var INSTALL_EV = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); INSTALL_EV = e;
+  if (load('rb_noinstall')) return;
+  document.querySelectorAll('[data-install]').forEach(function(el){ el.classList.remove('hide'); });
+});
+window.addEventListener('appinstalled', function(){ document.querySelectorAll('[data-install]').forEach(function(el){ el.classList.add('hide'); }); toast('Installed ✓ Open Roti Bank from your home screen.'); });
+function doInstall(){
+  if (!INSTALL_EV){ toast('Use the browser menu ⋮ → Install app / Add to Home screen.'); return; }
+  INSTALL_EV.prompt(); INSTALL_EV.userChoice.then(function(){ INSTALL_EV = null; document.querySelectorAll('[data-install]').forEach(function(el){ el.classList.add('hide'); }); });
+}
+function noInstall(){ store('rb_noinstall', '1'); document.querySelectorAll('[data-install]').forEach(function(el){ el.classList.add('hide'); }); }
+if (!GAS && 'serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+
+start();
+</script>
+</body>
+</html>
